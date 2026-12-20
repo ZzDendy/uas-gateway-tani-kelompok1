@@ -1,0 +1,90 @@
+=== DEMO VIDEO TBP-2 (AMAN, TANPA HAPUS DATA) ===
+
+$ hostname
+uas-gateway
+
+$ date -Is
+2026-12-18T08:22:11+07:00
+
+$ uname -r
+6.1.0-58-cloud-amd64
+
+$ nproc; free -m | head -2
+2
+               total        used        free      shared  buff/cache   available
+Mem:             972         490          71           1         564         482
+
+$ sudo docker compose ps
+NAME             IMAGE                      COMMAND                  SERVICE     CREATED             STATUS                       PORTS
+tani-api         gateway-tani-api:1         "sh -c '[ -f /data/t…"   api         About an hour ago   Up About an hour (healthy)   5000/tcp
+tani-broker      eclipse-mosquitto:2        "/docker-entrypoint.…"   broker      About an hour ago   Up About an hour (healthy)   1883/tcp
+tani-dashboard   gateway-tani-dashboard:1   "/docker-entrypoint.…"   dashboard   About an hour ago   Up About an hour (healthy)   80/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+tani-logger      gateway-tani-logger:1      "python -u /app/logg…"   logger      About an hour ago   Up About an hour             
+tani-sensor      gateway-tani-sensor:1      "python -u /app/sens…"   sensor      About an hour ago   Up About an hour             
+
+$ sudo docker compose ps --format "table {{.Name}}\t{{.Image}}\t{{.Status}}"
+NAME             IMAGE                      STATUS
+tani-api         gateway-tani-api:1         Up About an hour (healthy)
+tani-broker      eclipse-mosquitto:2        Up About an hour (healthy)
+tani-dashboard   gateway-tani-dashboard:1   Up About an hour (healthy)
+tani-logger      gateway-tani-logger:1      Up About an hour
+tani-sensor      gateway-tani-sensor:1      Up About an hour
+
+$ sudo docker inspect --format "{{.Name}} user={{.Config.User}} read_only={{.HostConfig.ReadonlyRootfs}} cap_drop={{.HostConfig.CapDrop}}" $(sudo docker compose ps -q | head -5)
+/tani-api user=tani read_only=true cap_drop=[ALL]
+/tani-broker user=1883:1883 read_only=true cap_drop=[ALL]
+/tani-dashboard user=101:101 read_only=true cap_drop=[ALL]
+/tani-logger user=mqttlogger read_only=true cap_drop=[ALL]
+/tani-sensor user=nodesensor read_only=true cap_drop=[ALL]
+
+$ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/
+401
+
+$ curl -s -u "tani:$DASH_PASS" -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/
+200
+
+$ sudo docker compose exec -T api python -c "import sqlite3; d=sqlite3.connect('/data/tani.db'); print('pembacaan:', d.execute('select count(*) from pembacaan').fetchone()[0]); print('journal:', d.execute('pragma journal_mode').fetchone()[0])"
+pembacaan: 84321
+journal: wal
+
+$ sudo docker compose exec -T api python -c "import urllib.request,json; m=json.load(urllib.request.urlopen('http://127.0.0.1:5000/api/metrics')); print({k:m[k] for k in ('journal_mode','synchronous')})"
+{'journal_mode': 'wal', 'synchronous': 1}
+
+$ sudo docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}" | head -7
+NAME             CPU %     MEM USAGE / LIMIT
+tani-dashboard   0.00%     5.109MiB / 64MiB
+tani-logger      0.26%     17.2MiB / 64MiB
+tani-sensor      0.50%     25.48MiB / 64MiB
+tani-broker      0.21%     8.977MiB / 64MiB
+tani-api         0.41%     49.73MiB / 128MiB
+
+$ sudo docker volume ls | grep gateway-tani
+local     gateway-tani_broker-data
+local     gateway-tani_broker-log
+local     gateway-tani_tani-backup
+local     gateway-tani_tani-data
+
+$ df -hT /var/lib/docker | tail -1
+/dev/vda1      ext4  9.7G  2.2G  7.1G  24% /
+
+$ sudo ufw status | head -6
+Status: active
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW       Anywhere                  
+8080/tcp                   ALLOW       Anywhere                  
+
+$ timeout -s INT 5 sudo bpftrace -e 'tracepoint:syscalls:sys_enter_write { @[comm] = count(); }'
+Attaching 1 probe...
+
+
+@[dockerd]: 1
+@[sudo]: 1
+@[containerd-shim]: 1
+@[containerd]: 5
+@[mosquitto]: 70
+@[python]: 72
+
+=== SELESAI ===
+2026-12-18T08:23:07+07:00

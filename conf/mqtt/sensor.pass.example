@@ -1,0 +1,4 @@
+# Template sandi MQTT user `sensor` (plaintext, dibaca tani-sensor dan skrip uji).
+# Salin ke conf/mqtt/sensor.pass lalu ganti isinya dengan sandi kuat.
+# Berkas .pass tidak di-commit.
+ganti-dengan-sandi-sensor

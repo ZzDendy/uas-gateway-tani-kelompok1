@@ -1,0 +1,101 @@
+
+=== IDENTITAS ===
+
+$ hostname
+uas-gateway
+
+$ date -Is
+2026-12-18T06:45:36+07:00
+
+=== FIREWALL UFW ===
+
+$ ufw default deny incoming
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+
+$ ufw default allow outgoing
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+
+$ ufw allow 22/tcp
+Rules updated
+Rules updated (v6)
+
+$ ufw allow 8080/tcp
+Rules updated
+Rules updated (v6)
+
+$ ufw --force enable
+Firewall is active and enabled on system startup
+
+$ ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+8080/tcp                   ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+8080/tcp (v6)              ALLOW IN    Anywhere (v6)             
+
+
+$ ss -tulpn
+Netid State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess                                   
+udp   UNCONN 0      0          127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=20))
+udp   UNCONN 0      0       127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=18))
+udp   UNCONN 0      0      10.0.2.15%ens3:68        0.0.0.0:*    users:(("systemd-network",pid=245,fd=18))
+udp   UNCONN 0      0             0.0.0.0:5355      0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=11))
+udp   UNCONN 0      0                [::]:5355         [::]:*    users:(("systemd-resolve",pid=358,fd=13))
+tcp   LISTEN 0      4096          0.0.0.0:5355      0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=12))
+tcp   LISTEN 0      4096       127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=21))
+tcp   LISTEN 0      128           0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=379,fd=3))            
+tcp   LISTEN 0      4096          0.0.0.0:8080      0.0.0.0:*    users:(("docker-proxy",pid=48644,fd=8))  
+tcp   LISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=19))
+tcp   LISTEN 0      4096             [::]:5355         [::]:*    users:(("systemd-resolve",pid=358,fd=14))
+tcp   LISTEN 0      128              [::]:22           [::]:*    users:(("sshd",pid=379,fd=4))            
+tcp   LISTEN 0      4096             [::]:8080         [::]:*    users:(("docker-proxy",pid=48650,fd=8))  
+
+=== SSH HARDENING ===
+
+$ ls -l /etc/ssh/sshd_config.d/
+total 0
+
+$ tulis /etc/ssh/sshd_config.d/00-tbp2.conf
+PermitRootLogin no
+X11Forwarding no
+AllowTcpForwarding no
+MaxAuthTries 3
+
+$ sshd -t
+sshd -t OK
+
+$ systemctl reload ssh
+
+$ systemctl is-active ssh
+active
+
+$ sshd -T | grep opsi keamanan
+maxauthtries 3
+clientaliveinterval 120
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+x11forwarding no
+allowtcpforwarding no
+
+=== CABUT GROUP DOCKER DARI USER dendy ===
+
+$ gpasswd -d dendy docker
+Removing user dendy from group docker
+
+$ id dendy
+uid=1000(dendy) gid=1000(dendy) groups=1000(dendy),27(sudo)
+
+$ getent group docker
+docker:x:994:
+
+=== SELESAI ===
+2026-12-18T06:45:37+07:00

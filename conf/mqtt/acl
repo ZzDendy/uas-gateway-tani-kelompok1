@@ -1,0 +1,6 @@
+user sensor
+topic write tani/sensor/+
+
+user logger
+topic read tani/sensor/+
+topic read $SYS/broker/uptime

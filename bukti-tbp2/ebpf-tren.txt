@@ -1,0 +1,22 @@
+=== DEMO eBPF (OPSIONAL) ===
+uas-gateway
+2026-12-18T07:04:54+07:00
+
+$ bpftrace --version
+bpftrace v0.17.0
+
+$ bpftrace -l tracepoint:syscalls:sys_enter_write
+tracepoint:syscalls:sys_enter_write
+
+$ timeout -s INT 5 bpftrace -e tracepoint:syscalls:sys_enter_write { @[comm] = count(); }
+Attaching 1 probe...
+
+
+@[containerd-shim]: 9
+@[dockerd]: 11
+@[containerd]: 24
+@[mosquitto]: 48
+@[python]: 52
+
+=== SELESAI ===
+2026-12-18T07:04:59+07:00

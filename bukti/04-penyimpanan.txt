@@ -1,0 +1,35 @@
+
+$ df -hT
+Filesystem     Type      Size  Used Avail Use% Mounted on
+udev           devtmpfs  476M     0  476M   0% /dev
+tmpfs          tmpfs      98M  1.1M   97M   2% /run
+/dev/vda1      ext4      9.7G  1.8G  7.5G  20% /
+tmpfs          tmpfs     487M     0  487M   0% /dev/shm
+tmpfs          tmpfs     5.0M     0  5.0M   0% /run/lock
+/dev/vda15     vfat      124M   12M  112M  10% /boot/efi
+overlay        overlay   9.7G  1.8G  7.5G  20% /var/lib/docker/rootfs/overlayfs/7cce518b128c3c7e03106b9cf65cf6258551de5656014f94b22e7dde48a66269
+overlay        overlay   9.7G  1.8G  7.5G  20% /var/lib/docker/rootfs/overlayfs/5f62d4838bb1fc495a3b01edec763b203a5882c65a22cc8775053c43c27f16a7
+overlay        overlay   9.7G  1.8G  7.5G  20% /var/lib/docker/rootfs/overlayfs/3c72ed24cf0972e5a9c076914b5fd4d929d90bac73da8085abcc09ab083af7ee
+tmpfs          tmpfs      98M     0   98M   0% /run/user/1000
+overlay        overlay   9.7G  1.8G  7.5G  20% /var/lib/docker/rootfs/overlayfs/af485ad0c1406e2ddb7b486abdafa6bcb6587d437ef77b6539cd56629be4214a
+overlay        overlay   9.7G  1.8G  7.5G  20% /var/lib/docker/rootfs/overlayfs/c9aa881e5524ac858e97d009063f4c1ba22773a1f84590786b7f4dc9f1c95a23
+
+$ df -hT /var/lib/docker
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/vda1      ext4  9.7G  1.8G  7.5G  20% /
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     gateway-tani_broker-data
+local     gateway-tani_broker-log
+local     gateway-tani_tani-data
+
+$ docker volume inspect gateway-tani_tani-data --format '{{.Mountpoint}}'
+/var/lib/docker/volumes/gateway-tani_tani-data/_data
+
+$ findmnt -no SOURCE,FSTYPE,SIZE,USED,AVAIL,TARGET -T /var/lib/docker/volumes/gateway-tani_tani-data/_data
+/dev/vda1 ext4    9.6G  1.8G  7.4G /
+
+$ ls -l /var/lib/docker/volumes/gateway-tani_tani-data/_data
+total 456
+-rw-r--r-- 1 10001 systemd-journal 462848 Dec 18 05:30 tani.db

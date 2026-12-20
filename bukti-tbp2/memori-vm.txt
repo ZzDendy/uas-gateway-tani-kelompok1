@@ -1,0 +1,138 @@
+
+=== IDENTITAS ===
+
+$ hostname
+uas-gateway
+
+$ date -Is
+2026-12-18T06:52:52+07:00
+
+$ uname -r
+6.1.0-58-cloud-amd64
+
+=== MEMORI FISIK DAN SWAP VM ===
+
+$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:             972         485         103           1         529         487
+Swap:              0           0           0
+
+$ swapon --show
+
+$ cat /proc/swaps
+Filename				Type		Size		Used		Priority
+
+$ cat /proc/sys/vm/swappiness
+60
+
+$ vmstat 1 3
+procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st
+ 1  0      0 106024  51392 491228    0    0   269   804  578 1249  5  3 88  4  0
+ 1  0      0 106024  51392 491228    0    0     0   232  275  337  0  0 99  1  0
+ 1  0      0 106024  51392 491228    0    0     0     0  237  306  0  1 99  0  0
+
+$ df -hT / /var/lib/docker
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/vda1      ext4  9.7G  2.0G  7.3G  21% /
+/dev/vda1      ext4  9.7G  2.0G  7.3G  21% /
+
+=== BATAS, STATISTIK, DAN CGROUP v2 TIAP CONTAINER ===
+
+--- broker ---
+
+$ docker inspect (broker)
+Name=/tani-broker User=1883:1883 Memory=67108864 MemorySwap=134217728 NanoCpus=250000000 Readonly=true CapDrop=[ALL] SecurityOpt=[no-new-privileges:true]
+
+$ docker stats --no-stream (broker)
+tani-broker cpu=0.06% mem=8.102MiB / 64MiB pct=12.66% pids=1
+
+$ cgroup v2 di dalam container (broker)
+memory.max: 67108864 
+memory.current: 9777152 
+memory.peak: 21098496 
+memory.swap.max: 67108864 
+memory.swap.current: 0 
+memory.events: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+memory.events.local: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+cpu.max: 25000 100000 
+pids.max: 1140 
+
+--- api ---
+
+$ docker inspect (api)
+Name=/tani-api User=tani Memory=134217728 MemorySwap=268435456 NanoCpus=500000000 Readonly=true CapDrop=[ALL] SecurityOpt=[no-new-privileges:true]
+
+$ docker stats --no-stream (api)
+tani-api cpu=15.42% mem=28.96MiB / 128MiB pct=22.63% pids=1
+
+$ cgroup v2 di dalam container (api)
+memory.max: 134217728 
+memory.current: 33542144 
+memory.peak: 56520704 
+memory.swap.max: 134217728 
+memory.swap.current: 0 
+memory.events: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+memory.events.local: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+cpu.max: 50000 100000 
+pids.max: 1140 
+
+--- dashboard ---
+
+$ docker inspect (dashboard)
+Name=/tani-dashboard User=101:101 Memory=67108864 MemorySwap=134217728 NanoCpus=250000000 Readonly=true CapDrop=[ALL] SecurityOpt=[no-new-privileges:true]
+
+$ docker stats --no-stream (dashboard)
+tani-dashboard cpu=0.00% mem=5.246MiB / 64MiB pct=8.20% pids=3
+
+$ cgroup v2 di dalam container (dashboard)
+memory.max: 67108864 
+memory.current: 6627328 
+memory.peak: 15642624 
+memory.swap.max: 67108864 
+memory.swap.current: 0 
+memory.events: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+memory.events.local: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+cpu.max: 25000 100000 
+pids.max: 1140 
+
+--- logger ---
+
+$ docker inspect (logger)
+Name=/tani-logger User=mqttlogger Memory=67108864 MemorySwap=134217728 NanoCpus=250000000 Readonly=true CapDrop=[ALL] SecurityOpt=[no-new-privileges:true]
+
+$ docker stats --no-stream (logger)
+tani-logger cpu=0.17% mem=20.29MiB / 64MiB pct=31.70% pids=3
+
+$ cgroup v2 di dalam container (logger)
+memory.max: 67108864 
+memory.current: 22380544 
+memory.peak: 32972800 
+memory.swap.max: 67108864 
+memory.swap.current: 0 
+memory.events: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+memory.events.local: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+cpu.max: 25000 100000 
+pids.max: 1140 
+
+--- sensor ---
+
+$ docker inspect (sensor)
+Name=/tani-sensor User=nodesensor Memory=67108864 MemorySwap=134217728 NanoCpus=250000000 Readonly=true CapDrop=[ALL] SecurityOpt=[no-new-privileges:true]
+
+$ docker stats --no-stream (sensor)
+tani-sensor cpu=0.08% mem=22.89MiB / 64MiB pct=35.76% pids=25
+
+$ cgroup v2 di dalam container (sensor)
+memory.max: 67108864 
+memory.current: 24862720 
+memory.peak: 32059392 
+memory.swap.max: 67108864 
+memory.swap.current: 0 
+memory.events: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+memory.events.local: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+cpu.max: 25000 100000 
+pids.max: 1140 
+
+=== SELESAI ===
+2026-12-18T06:53:03+07:00

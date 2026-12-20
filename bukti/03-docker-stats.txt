@@ -1,0 +1,16 @@
+
+$ docker stats --no-stream
+NAME             CPU %     MEM USAGE / LIMIT   MEM %     PIDS
+tani-sensor      0.49%     22.3MiB / 64MiB     34.84%    25
+tani-logger      1.35%     13.27MiB / 64MiB    20.73%    1
+tani-api         2.35%     20.29MiB / 128MiB   15.85%    1
+tani-dashboard   0.00%     7.867MiB / 64MiB    12.29%    3
+tani-broker      0.05%     7.77MiB / 64MiB     12.14%    1
+
+$ docker images --format 'table {{.Repository}}\t{{.Tag}}\t{{.Size}}'
+REPOSITORY               TAG       SIZE
+gateway-tani-sensor      1         191MB
+gateway-tani-logger      1         191MB
+gateway-tani-api         1         177MB
+gateway-tani-dashboard   1         73.6MB
+eclipse-mosquitto        2         42.4MB

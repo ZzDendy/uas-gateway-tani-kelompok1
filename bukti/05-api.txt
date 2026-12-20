@@ -1,0 +1,53 @@
+
+$ curl -s http://localhost:8080/api/status
+{
+  "layanan": "Gateway Smart Farming",
+  "host": "3c72ed24cf09",
+  "pid": 1,
+  "thread_aktif": 2,
+  "thread_ini": "Thread-1433 (process_request_thread)",
+  "waktu": "2026-12-18T05:30:39"
+}
+
+$ curl -s 'http://localhost:8080/api/node' | python3 -m json.tool | head -30
+[
+    {
+        "id_node": "N01",
+        "zona": "A",
+        "keterangan": "Sensor 1 di Blok A - Cabai",
+        "baterai": 50,
+        "terakhir": {
+            "waktu": "2026-12-18T05:30:38",
+            "suhu": 31.3,
+            "kelembapan_udara": 74.5,
+            "kelembapan_tanah": 17.1,
+            "cahaya": 27066
+        },
+        "perlu_siram": true
+    },
+    {
+        "id_node": "N02",
+        "zona": "A",
+        "keterangan": "Sensor 2 di Blok A - Cabai",
+        "baterai": 75,
+        "terakhir": {
+            "waktu": "2026-12-18T05:30:38",
+            "suhu": 25.7,
+            "kelembapan_udara": 78.5,
+            "kelembapan_tanah": 31.4,
+            "cahaya": 55527
+        },
+        "perlu_siram": false
+    },
+    {
+
+
+$ curl -sI http://localhost:8080/ | head -5
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 22:30:39 GMT
+Content-Type: text/html
+Content-Length: 3993
+
+$ curl -s http://localhost:8080/ | grep -o '<title>[^<]*</title>'
+<title>Dashboard Smart Farming</title>

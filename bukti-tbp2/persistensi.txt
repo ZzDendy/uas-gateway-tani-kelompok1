@@ -1,0 +1,88 @@
+=== UJI PERSISTENSI VOLUME ===
+uas-gateway
+2026-12-18T07:02:17+07:00
+baris_sebelum_down=55593
+
+=== docker compose down (tanpa -v) ===
+ Container tani-dashboard Stopping 
+ Container tani-logger Stopping 
+ Container tani-sensor Stopping 
+ Container tani-dashboard Stopped 
+ Container tani-dashboard Removing 
+ Container tani-dashboard Removed 
+ Container tani-logger Stopped 
+ Container tani-logger Removing 
+ Container tani-logger Removed 
+ Container tani-api Stopping 
+ Container tani-sensor Stopped 
+ Container tani-sensor Removing 
+ Container tani-sensor Removed 
+ Container tani-broker Stopping 
+ Container tani-broker Stopped 
+ Container tani-broker Removing 
+ Container tani-broker Removed 
+ Container tani-api Stopped 
+ Container tani-api Removing 
+ Container tani-api Removed 
+ Network gateway-tani_default Removing 
+ Network gateway-tani_default Removed 
+
+=== docker compose up -d ===
+ Network gateway-tani_default Creating 
+ Network gateway-tani_default Created 
+ Container tani-api Creating 
+ Container tani-broker Creating 
+ Container tani-broker Created 
+ Container tani-sensor Creating 
+ Container tani-api Created 
+ Container tani-dashboard Creating 
+ Container tani-logger Creating 
+ Container tani-sensor Created 
+ Container tani-logger Created 
+ Container tani-dashboard Created 
+ Container tani-api Starting 
+ Container tani-broker Starting 
+ Container tani-api Started 
+ Container tani-api Waiting 
+ Container tani-broker Started 
+ Container tani-broker Waiting 
+ Container tani-api Healthy 
+ Container tani-dashboard Starting 
+ Container tani-dashboard Started 
+ Container tani-broker Healthy 
+ Container tani-sensor Starting 
+ Container tani-logger Starting 
+ Container tani-sensor Started 
+ Container tani-logger Started 
+health_api=healthy
+baris_setelah_up=55593 selisih=0
+
+=== VOLUME DAN STATUS ===
+gateway-tani_broker-data
+gateway-tani_broker-log
+gateway-tani_tani-backup
+gateway-tani_tani-data
+NAME             STATUS                             PORTS
+tani-api         Up 17 seconds (healthy)            5000/tcp
+tani-broker      Up 17 seconds (healthy)            1883/tcp
+tani-dashboard   Up 11 seconds (health: starting)   80/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+tani-logger      Up 1 second                        
+tani-sensor      Up 1 second                        
+
+=== AUTH DASHBOARD ===
+tanpa_auth=401
+dengan_auth=200
+
+=== METRIK API ===
+{
+  "baris_pembacaan": 55593,
+  "journal_mode": "wal",
+  "synchronous": 1
+}
+
+=== LOG SENSOR DAN LOGGER ===
+12 node sensor mulai, broker broker:8883 tls=True, interval 2.0s
+{"terima": 7, "simpan": 0, "gagal": 0, "buffer": 7}
+
+=== SELESAI ===
+2026-12-18T07:02:48+07:00

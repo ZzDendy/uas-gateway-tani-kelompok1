@@ -1,0 +1,190 @@
+
+=== IDENTITAS ===
+
+$ hostname
+uas-gateway
+
+$ date -Is
+2026-12-18T06:45:46+07:00
+
+$ sudo docker compose ps
+NAME             IMAGE                      COMMAND                  SERVICE     CREATED              STATUS                        PORTS
+tani-api         gateway-tani-api:1         "sh -c '[ -f /data/t…"   api         3 minutes ago        Up 3 minutes (healthy)        5000/tcp
+tani-broker      eclipse-mosquitto:2        "/docker-entrypoint.…"   broker      3 minutes ago        Up 2 minutes (healthy)        1883/tcp
+tani-dashboard   gateway-tani-dashboard:1   "/docker-entrypoint.…"   dashboard   About a minute ago   Up About a minute (healthy)   80/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+tani-logger      gateway-tani-logger:1      "python -u /app/logg…"   logger      3 minutes ago        Up About a minute             
+tani-sensor      gateway-tani-sensor:1      "python -u /app/sens…"   sensor      3 minutes ago        Up About a minute             
+
+=== PORT DAN PROSES ===
+
+$ sudo ss -tulpn
+Netid State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess                                   
+udp   UNCONN 0      0          127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=20))
+udp   UNCONN 0      0       127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=18))
+udp   UNCONN 0      0      10.0.2.15%ens3:68        0.0.0.0:*    users:(("systemd-network",pid=245,fd=18))
+udp   UNCONN 0      0             0.0.0.0:5355      0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=11))
+udp   UNCONN 0      0                [::]:5355         [::]:*    users:(("systemd-resolve",pid=358,fd=13))
+tcp   LISTEN 0      4096          0.0.0.0:5355      0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=12))
+tcp   LISTEN 0      4096       127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=21))
+tcp   LISTEN 0      128           0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=379,fd=3))            
+tcp   LISTEN 0      4096          0.0.0.0:8080      0.0.0.0:*    users:(("docker-proxy",pid=48644,fd=8))  
+tcp   LISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=19))
+tcp   LISTEN 0      4096             [::]:5355         [::]:*    users:(("systemd-resolve",pid=358,fd=14))
+tcp   LISTEN 0      128              [::]:22           [::]:*    users:(("sshd",pid=379,fd=4))            
+tcp   LISTEN 0      4096             [::]:8080         [::]:*    users:(("docker-proxy",pid=48650,fd=8))  
+
+=== KONFIGURASI MQTT ===
+
+$ grep direktif keamanan mosquitto.conf
+per_listener_settings true
+listener 8883
+allow_anonymous false
+password_file /run/secrets/mqtt_passwd
+acl_file /run/secrets/mqtt_acl
+certfile /run/secrets/broker_crt
+keyfile /run/secrets/broker_key
+tls_version tlsv1.2
+
+=== PUBLISH TANPA KREDENSIAL ===
+Error: Bad file descriptor
+HASIL: publish anonim GAGAL
+
+=== SUBSCRIBE TANPA KREDENSIAL ===
+Error: Bad file descriptor
+HASIL: subscribe anonim GAGAL
+
+=== TLS 8883 ===
+HASIL: port 8883 terbuka
+
+=== AKSES SAH TLS + KREDENSIAL ===
+
+$ mosquitto_sub sebagai logger lewat TLS 8883
+{"node": "N03", "zona": "A", "suhu": 32.5, "kelembapan_udara": 76.5, "kelembapan_tanah": 15.0, "cahaya": 9573, "waktu_node": "2026-12-18T06:45:48"}
+HASIL: akses sah BERHASIL
+
+$ password salah harus ditolak
+Connection error: Connection Refused: not authorised
+HASIL: password salah DITOLAK
+
+=== DASHBOARD TANPA AUTENTIKASI ===
+
+$ curl / dan /api/status tanpa kredensial
+GET / -> HTTP 401
+GET /api/status -> HTTP 401
+
+$ curl dengan kredensial dashboard
+GET / (auth) -> HTTP 200
+GET /api/status (auth) -> HTTP 200
+
+=== IDENTITAS DAN CAP CONTAINER ===
+/tani-broker User=1883:1883 Readonly=true CapDrop=[ALL] SecurityOpt=[no-new-privileges:true]
+/tani-api User=tani Readonly=true CapDrop=[ALL] SecurityOpt=[no-new-privileges:true]
+/tani-dashboard User=101:101 Readonly=true CapDrop=[ALL] SecurityOpt=[no-new-privileges:true]
+/tani-logger User=mqttlogger Readonly=true CapDrop=[ALL] SecurityOpt=[no-new-privileges:true]
+/tani-sensor User=nodesensor Readonly=true CapDrop=[ALL] SecurityOpt=[no-new-privileges:true]
+
+$ docker top tani-dashboard
+PID                 USER                COMMAND
+48612               message+            nginx
+48679               message+            nginx
+48680               message+            nginx
+
+=== KONFIGURASI SSH ===
+
+$ sshd -T
+maxauthtries 3
+clientaliveinterval 120
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+x11forwarding no
+allowtcpforwarding no
+
+=== FIREWALL ===
+
+$ ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+8080/tcp                   ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+8080/tcp (v6)              ALLOW IN    Anywhere (v6)             
+
+
+$ iptables -S
+-P INPUT DROP
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-N DOCKER
+-N DOCKER-BRIDGE
+-N DOCKER-CT
+-N DOCKER-FORWARD
+-N DOCKER-INTERNAL
+-N DOCKER-USER
+-N ufw-after-forward
+-N ufw-after-input
+-N ufw-after-logging-forward
+-N ufw-after-logging-input
+-N ufw-after-logging-output
+-N ufw-after-output
+-N ufw-before-forward
+-N ufw-before-input
+-N ufw-before-logging-forward
+-N ufw-before-logging-input
+-N ufw-before-logging-output
+
+=== GROUP DOCKER ===
+
+$ id dendy
+uid=1000(dendy) gid=1000(dendy) groups=1000(dendy),27(sudo)
+
+=== PEMBARUAN ===
+
+$ unattended-upgrades
+enabled
+active
+
+$ jumlah paket upgradable
+0
+
+=== BATAS LOG DAN CAP DI COMPOSE ===
+    cap_drop:
+    logging:
+        max-file: "1"
+        max-size: 1m
+    read_only: true
+    security_opt:
+    cap_drop:
+    logging:
+        max-file: "1"
+        max-size: 1m
+    read_only: true
+    security_opt:
+        read_only: true
+    cap_drop:
+    logging:
+        max-file: "1"
+        max-size: 1m
+    read_only: true
+    security_opt:
+    cap_drop:
+    logging:
+        max-file: "1"
+        max-size: 1m
+    read_only: true
+    security_opt:
+    cap_drop:
+    logging:
+        max-file: "1"
+        max-size: 1m
+    read_only: true
+    security_opt:
+
+=== SELESAI ===
+2026-12-18T06:45:49+07:00

@@ -1,0 +1,66 @@
+
+=== IDENTITAS ===
+
+$ hostname
+uas-gateway
+
+$ date -Is
+2026-12-18T06:53:20+07:00
+
+=== KONFIGURASI LOG CONTAINER ===
+
+$ docker inspect log config (broker)
+Name=/tani-broker LogType=json-file MaxSize=1m MaxFile=1 LogPath=/var/lib/docker/containers/151556b33fdc08c282dee8506f8a52f067cbbc8854df03b405b3bbd444d12d06/151556b33fdc08c282dee8506f8a52f067cbbc8854df03b405b3bbd444d12d06-json.log
+ukuran_log=157328 byte path=/var/lib/docker/containers/151556b33fdc08c282dee8506f8a52f067cbbc8854df03b405b3bbd444d12d06/151556b33fdc08c282dee8506f8a52f067cbbc8854df03b405b3bbd444d12d06-json.log
+
+$ docker inspect log config (api)
+Name=/tani-api LogType=json-file MaxSize=1m MaxFile=1 LogPath=/var/lib/docker/containers/fcebadd15e589063861a6a293b41eec8bdd74d3c04b3ef38b0866ec2b778186e/fcebadd15e589063861a6a293b41eec8bdd74d3c04b3ef38b0866ec2b778186e-json.log
+ukuran_log=149 byte path=/var/lib/docker/containers/fcebadd15e589063861a6a293b41eec8bdd74d3c04b3ef38b0866ec2b778186e/fcebadd15e589063861a6a293b41eec8bdd74d3c04b3ef38b0866ec2b778186e-json.log
+
+$ docker inspect log config (dashboard)
+Name=/tani-dashboard LogType=json-file MaxSize=1m MaxFile=1 LogPath=/var/lib/docker/containers/a3ce353e98069d6cb30bf710207d0610d8dfe07ccabf7119bc5cd86a31768534/a3ce353e98069d6cb30bf710207d0610d8dfe07ccabf7119bc5cd86a31768534-json.log
+ukuran_log=1446 byte path=/var/lib/docker/containers/a3ce353e98069d6cb30bf710207d0610d8dfe07ccabf7119bc5cd86a31768534/a3ce353e98069d6cb30bf710207d0610d8dfe07ccabf7119bc5cd86a31768534-json.log
+
+$ docker inspect log config (logger)
+Name=/tani-logger LogType=json-file MaxSize=1m MaxFile=1 LogPath=/var/lib/docker/containers/b6300ecaf34072d334038ab090fee8d4a7e438930b4bc6b23bab73984a5373b6/b6300ecaf34072d334038ab090fee8d4a7e438930b4bc6b23bab73984a5373b6-json.log
+ukuran_log=290 byte path=/var/lib/docker/containers/b6300ecaf34072d334038ab090fee8d4a7e438930b4bc6b23bab73984a5373b6/b6300ecaf34072d334038ab090fee8d4a7e438930b4bc6b23bab73984a5373b6-json.log
+
+$ docker inspect log config (sensor)
+Name=/tani-sensor LogType=json-file MaxSize=1m MaxFile=1 LogPath=/var/lib/docker/containers/388dab13b07c15c717a2372b3ed689baf07ba42b6ad23a36ef0aff162ef0a9a9/388dab13b07c15c717a2372b3ed689baf07ba42b6ad23a36ef0aff162ef0a9a9-json.log
+ukuran_log=908 byte path=/var/lib/docker/containers/388dab13b07c15c717a2372b3ed689baf07ba42b6ad23a36ef0aff162ef0a9a9/388dab13b07c15c717a2372b3ed689baf07ba42b6ad23a36ef0aff162ef0a9a9-json.log
+
+=== LOG APLIKASI DI TMPFS ===
+
+$ docker compose exec api ls -l /tmp/tani
+total 48
+-rw-r--r-- 1 tani tani 48229 Dec 18 06:53 api.log
+48229 /tmp/tani/api.log
+
+$ docker compose exec logger ls -l /tmp/tani
+total 0
+-rw-r--r-- 1 mqttlogger mqttlogger 0 Dec 18 06:43 logger.log
+0 /tmp/tani/logger.log
+
+=== METRIK APLIKASI ===
+
+$ GET /api/metrics
+{
+  "baris_pembacaan": 53541,
+  "journal_mode": "wal",
+  "synchronous": 1
+}
+
+$ GET logger /metrics
+{"terima": 11128, "simpan": 11121, "gagal": 0, "buffer": 7}
+
+=== STATISTIK CONTAINER ===
+
+$ docker stats --no-stream
+tani-dashboard|0.00%|5.258MiB / 64MiB|8.22%|3
+tani-logger|0.24%|20.3MiB / 64MiB|31.73%|3
+tani-sensor|0.52%|22.91MiB / 64MiB|35.80%|25
+tani-broker|0.20%|8.102MiB / 64MiB|12.66%|1
+tani-api|0.30%|29.47MiB / 128MiB|23.03%|1
+
+=== SELESAI ===
+2026-12-18T06:53:24+07:00

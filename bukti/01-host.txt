@@ -1,0 +1,27 @@
+
+$ hostname
+uas-gateway
+
+$ date -Is
+2026-12-18T05:30:36+07:00
+
+$ head -2 /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+
+$ uname -r
+6.1.0-58-cloud-amd64
+
+$ nproc
+2
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           972Mi       485Mi        98Mi       1.0Mi       545Mi       487Mi
+Swap:             0B          0B          0B
+
+$ docker --version
+Docker version 29.10.2, build 57d3ebd
+
+$ docker compose version
+Docker Compose version v5.8.1

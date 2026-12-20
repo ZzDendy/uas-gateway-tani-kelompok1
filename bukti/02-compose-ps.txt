@@ -1,0 +1,16 @@
+
+$ docker compose ps
+NAME             IMAGE                      COMMAND                  SERVICE     CREATED              STATUS                   PORTS
+tani-api         gateway-tani-api:1         "sh -c '[ -f /data/t…"   api         4 minutes ago        Up 3 minutes (healthy)   5000/tcp
+tani-broker      eclipse-mosquitto:2        "/docker-entrypoint.…"   broker      6 minutes ago        Up 6 minutes (healthy)   1883/tcp
+tani-dashboard   gateway-tani-dashboard:1   "/docker-entrypoint.…"   dashboard   6 minutes ago        Up 6 minutes (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+tani-logger      gateway-tani-logger:1      "python -u /app/logg…"   logger      About a minute ago   Up About a minute        
+tani-sensor      gateway-tani-sensor:1      "python -u /app/sens…"   sensor      About a minute ago   Up About a minute        
+
+$ docker compose ps -a
+NAME             IMAGE                      COMMAND                  SERVICE     CREATED              STATUS                   PORTS
+tani-api         gateway-tani-api:1         "sh -c '[ -f /data/t…"   api         4 minutes ago        Up 3 minutes (healthy)   5000/tcp
+tani-broker      eclipse-mosquitto:2        "/docker-entrypoint.…"   broker      6 minutes ago        Up 6 minutes (healthy)   1883/tcp
+tani-dashboard   gateway-tani-dashboard:1   "/docker-entrypoint.…"   dashboard   6 minutes ago        Up 6 minutes (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+tani-logger      gateway-tani-logger:1      "python -u /app/logg…"   logger      About a minute ago   Up About a minute        
+tani-sensor      gateway-tani-sensor:1      "python -u /app/sens…"   sensor      About a minute ago   Up About a minute        

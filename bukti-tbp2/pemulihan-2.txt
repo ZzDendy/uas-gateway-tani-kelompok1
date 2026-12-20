@@ -1,0 +1,65 @@
+=== UJI PEMULIHAN 2 ===
+uas-gateway
+2026-12-18T06:58:23+07:00
+NAME             STATUS
+tani-api         Up 21 seconds (healthy)
+tani-broker      Up 15 minutes (healthy)
+tani-dashboard   Up 13 minutes (healthy)
+tani-logger      Up 14 seconds
+tani-sensor      Up 12 seconds
+
+baris_sebelum_backup=55005
+backup=/backup/tani-backup-20261218-065823-u2.db
+ukuran=4153344 byte
+baris_pembacaan=55005
+sha256=e7c45836b1c29ef3384b1d988662f7de60ec2fa8712c0e7e2a15e5cd35e18a74
+durasi=0.041 detik
+backup_selesai=55005 durasi_backup=0.308
+
+menunggu 30 detik data baru setelah backup...
+baris_sebelum_kerusakan=55250
+baris_baru_setelah_backup=245
+
+=== SIMULASI KERUSAKAN: hentikan api, timpa tani.db dengan 4096 byte acak ===
+ Container gateway-tani-api-run-9a423c500bea Creating 
+ Container gateway-tani-api-run-9a423c500bea Created 
+-rw-r--r-- 1 tani tani 4096 Dec 18 06:59 /data/tani.db
+
+=== RESTORE dari /backup/tani-backup-20261218-065823-u2.db ===
+ Container gateway-tani-api-run-1604b4f431b8 Creating 
+ Container gateway-tani-api-run-1604b4f431b8 Created 
+restore-selesai
+ Container tani-api Starting 
+ Container tani-api Started 
+
+=== HASIL PEMULIHAN 2 ===
+health_api=healthy http_api=200
+baris_hasil_restore=55005 baris_backup=55005 cocok=ya
+sha256_backup=e7c45836b1c29ef3384b1d988662f7de60ec2fa8712c0e7e2a15e5cd35e18a74
+sha256_restore=e7c45836b1c29ef3384b1d988662f7de60ec2fa8712c0e7e2a15e5cd35e18a74
+sha256_cocok=ya
+t_backup_selesai=1797551910.620929163 t_gagal=1797551953.700862981 t_restore_mulai=1797551964.759396902 t_pulih=1797551971.913983182
+RPO_detik=43.080 (data sejak backup yang hilang: 245 baris)
+RTO_detik=18.213 (dari gangguan sampai API sehat + data terverifikasi)
+durasi_copy_restore_detik=7.155
+ Container tani-api Waiting 
+ Container tani-broker Waiting 
+ Container tani-broker Healthy 
+ Container tani-api Healthy 
+ Container tani-logger Starting 
+ Container tani-logger Started 
+ Container tani-broker Waiting 
+ Container tani-broker Healthy 
+ Container tani-sensor Starting 
+ Container tani-sensor Started 
+
+baris_setelah_layanan_dinyalakan_lagi=55041 (bertambah 36)
+NAME             STATUS
+tani-api         Up 14 seconds (healthy)
+tani-broker      Up 16 minutes (healthy)
+tani-dashboard   Up 15 minutes (healthy)
+tani-logger      Up 7 seconds
+tani-sensor      Up 5 seconds
+
+=== SELESAI ===
+2026-12-18T06:59:40+07:00

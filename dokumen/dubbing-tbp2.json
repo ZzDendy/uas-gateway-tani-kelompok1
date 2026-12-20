@@ -1,0 +1,641 @@
+{
+  "intro": {
+    "target": 23.0,
+    "maks": 29.5,
+    "bagian": [
+      {
+        "pembicara": "Dendy",
+        "suara": "R1",
+        "teks": "Saya Dendy, R satu, Arsitek dan Integrator, Kelompok satu, kelas C, Sistem Operasi.",
+        "jeda": 0.2,
+        "audio": "suara/dendy/intro_01.wav"
+      },
+      {
+        "pembicara": "Sangga",
+        "suara": "R2",
+        "teks": "Sangga, R dua, Penyimpanan dan Pemulihan.",
+        "jeda": 0.2,
+        "audio": "suara/sangga/intro_02.wav"
+      },
+      {
+        "pembicara": "Azkal",
+        "suara": "R3",
+        "teks": "Azkal, R tiga, Keamanan.",
+        "jeda": 0.2,
+        "audio": "suara/azkal/intro_03.wav"
+      },
+      {
+        "pembicara": "Dendy",
+        "suara": "R1",
+        "teks": "TBP dua Gateway Tani, di VM U A S gateway, delapan belas Desember dua ribu dua puluh enam.",
+        "jeda": 0.2,
+        "audio": "suara/dendy/intro_04.wav"
+      }
+    ]
+  },
+  "segmen": [
+    {
+      "id": "s1",
+      "mulai": 0.0,
+      "selesai": 46.5,
+      "pembicara": "Semua",
+      "target": 41.28,
+      "bagian": [
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Selamat pagi. Ini paparan TBP dua proyek Gateway Tani, dari Kelompok satu, kelas C, mata kuliah Sistem Operasi.",
+          "jeda": 0.4,
+          "audio": "suara/dendy/s1_01.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "TBP dua adalah tahap prototipe, pengujian, dan hardening gateway IoT pertanian berbasis Linux.",
+          "jeda": 0.4,
+          "audio": "suara/sangga/s1_02.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Semua pengujian kami jalankan di satu VM dengan hostname U A S gateway, pada delapan belas Desember dua ribu dua puluh enam.",
+          "jeda": 0.4,
+          "audio": "suara/azkal/s1_03.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Video ini berisi dua belas slide dan tiga klip demo. Kita bahas arsitektur lima container, metode uji lima puluh node, kinerja, memori, pemulihan, persistensi, dan hardening.",
+          "jeda": 0.4,
+          "audio": "suara/dendy/s1_04.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Setiap angka berasal dari transkrip bukti pengujian.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s1_05.wav"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "mulai": 46.5,
+      "selesai": 91.0,
+      "pembicara": "Dendy",
+      "target": 39.09,
+      "bagian": [
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Gateway pertanian menulis data sensor ke disk terus-menerus, sementara penyimpanan edge mudah aus.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s2_01.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Memori VM hanya 972 MiB tanpa swap, dan broker awal terbuka tanpa TLS maupun autentikasi.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s2_02.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Kami menguji apakah optimasi menurunkan tulis disk tanpa mengorbankan throughput, apakah data selamat saat container dibuat ulang, dan apakah sistem pulih setelah basis data rusak.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s2_05.wav"
+        }
+      ],
+      "catatan": "Teks bagian mengikuti rekaman asli Dendy (Meeting 15), transkripsi ASR yang dibersihkan ejaannya; bukan naskah lama. s2_03 dan s2_04 tidak terekam dan dihapus (klausa s2_03 ada di audio s2_05). Frasa 'penyimpanan edge' (s2_01) adalah bacaan ASR yang belum pasti."
+    },
+    {
+      "id": "s3",
+      "mulai": 91.0,
+      "selesai": 142.433,
+      "pembicara": "Dendy",
+      "target": 45.22,
+      "bagian": [
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Ada 5 container di 1 VM, QEMU atau KVM.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s3_01.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Sensor mengirim ke broker lewat TLS 8883 dengan kredensial dan ACL.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s3_02.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Logger menyimpan batch ke SQLite, WAL di volume.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s3_03.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "API menyajikan data dan dashboard NGINX, NGINX, NGINX meminta basic auth.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s3_04.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Rootfs read-only, semua capability dilepas, dan hanya dashboard yang terbuka ke host.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s3_05.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Isolasi berlapis: VM sebagai batas host, container sebagai pemisah layanannya.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s3_06.wav"
+        }
+      ],
+      "catatan": "Teks bagian mengikuti rekaman asli Dendy (Meeting 16), transkripsi ASR yang dibersihkan ejaannya; bukan naskah lama. Bagian #7-#10 tidak terekam dan dihapus. Ekor s3_01 ('QEMU atau KVM') dan pengulangan 'NGINX' di s3_04 adalah bacaan ASR yang belum pasti."
+    },
+    {
+      "id": "s4",
+      "mulai": 142.433,
+      "selesai": 188.933,
+      "pembicara": "Dendy",
+      "target": 41.26,
+      "bagian": [
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Beban 50 node virtual, 1 pesan per detik per node, 60 detik, 3 ulangan tiap kondisi.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s4_01.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Baseline MQTT 1883, polos, tanpa LT, tanpa TLS dan autentikasi.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s4_02.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Optimasi memakai TLS 8883, ACL, batch 25 pesan atau 1000 ms, WAL dan batas log.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s4_03.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Baseline dan optimasi berbeda lebih dari satu variabel, jadi selisih kami bahas sebagai gabungan perubahan.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s4_05.wav"
+        }
+      ],
+      "catatan": "Teks bagian mengikuti rekaman asli Dendy (Meeting 17), transkripsi ASR yang dibersihkan ejaannya; bukan naskah lama. s4_04 tidak terekam dan dihapus. 'tanpa LT' di s4_02 adalah pengulangan menurut ASR (belum pasti)."
+    },
+    {
+      "id": "s5",
+      "mulai": 188.933,
+      "selesai": 273.433,
+      "pembicara": "Sangga",
+      "target": 74.32,
+      "bagian": [
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Throughput empat puluh sembilan koma tujuh empat pesan per detik, loss nol persen.",
+          "jeda": 0.3,
+          "audio": "suara/sangga/s5_01.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Tulis disk per jendela uji turun delapan puluh delapan koma empat persen: tiga ratus sembilan puluh satu koma empat sembilan ke empat puluh lima koma nol delapan mebi byte.",
+          "jeda": 0.3,
+          "audio": "suara/sangga/s5_02.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Latensi rata-rata turun dari dua puluh tiga koma tujuh ke tiga belas koma tiga milidetik; maksimum tiga ratus empat puluh dua koma tiga ke delapan belas koma satu.",
+          "jeda": 0.3,
+          "audio": "suara/sangga/s5_03.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Median hampir sama: dua belas koma lima lima dan tiga belas koma satu dua milidetik.",
+          "jeda": 0.3,
+          "audio": "suara/sangga/s5_04.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Puncak API: lima puluh tiga koma sembilan puluh dari seratus dua puluh delapan mebi byte.",
+          "jeda": 0.3,
+          "audio": "suara/sangga/s5_05.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Logger tiga puluh satu koma empat lima dari enam puluh empat, sensor tiga puluh koma lima tujuh, broker dua puluh koma satu dua, dashboard empat belas koma sembilan dua.",
+          "jeda": 0.3,
+          "audio": "suara/sangga/s5_06.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Total seratus lima puluh koma sembilan enam dari tiga ratus delapan puluh empat. Cadangan memori nol, oom kill nol.",
+          "jeda": 0.3,
+          "audio": "suara/sangga/s5_07.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Tulis disk per jam: dua puluh dua koma enam puluh ke dua koma enam puluh tiga gibi byte.",
+          "jeda": 0.3,
+          "audio": "suara/sangga/s5_08.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Log json-file dibatasi satu mebi byte per berkas; access log en jin eks mati; log API dan logger ke tmpfs.",
+          "jeda": 0.3,
+          "audio": "suara/sangga/s5_09.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Log terbesar di broker: seratus lima puluh tujuh ribu tiga ratus dua puluh delapan byte.",
+          "jeda": 0.2,
+          "audio": "suara/sangga/s5_10.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Header versi server belum disembunyikan, F nol delapan terbuka.",
+          "jeda": 0.2,
+          "audio": "suara/sangga/s5_11.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Rotasi log API dan logger dua ratus lima puluh enam kibibyte kali dua di tmpfs. SQLite WAL sinkronus satu mengurangi fsync tanpa kehilangan data.",
+          "jeda": 0.2,
+          "audio": "suara/sangga/s5_12.wav"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "mulai": 273.433,
+      "selesai": 362.933,
+      "pembicara": "Sangga, Azkal",
+      "target": 79.64,
+      "bagian": [
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Tiap trial: backup online, tulis tiga puluh detik, rusak empat ribu sembilan puluh enam byte, restore.",
+          "jeda": 0.3,
+          "audio": "suara/sangga/s6_01.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "RPO rata-rata empat puluh tiga koma nol empat tujuh detik, RTO rata-rata delapan belas koma dua lima lima detik.",
+          "jeda": 0.3,
+          "audio": "suara/sangga/s6_02.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Target RTO lima belas menit, RPO satu jam. Terpenuhi.",
+          "jeda": 0.3,
+          "audio": "suara/sangga/s6_03.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Jumlah baris dan SHA dua ratus lima puluh enam cocok. Dashboard balas dua ratus; tiga puluh enam baris baru masuk.",
+          "jeda": 0.3,
+          "audio": "suara/sangga/s6_04.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "RPO itu mengikuti jendela backup tiga puluh detik, bukan interval produksi.",
+          "jeda": 0.5,
+          "audio": "suara/sangga/s6_05.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Saya Azkal. Sekarang uji persistensi.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s6_06.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Kami menjalankan compose down tanpa opsi v, lalu compose up. Container dibuat ulang, tetapi volume bernama tidak dihapus.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s6_07.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Jumlah baris pembacaan sebelum dan sesudah sama: lima puluh lima ribu lima ratus sembilan puluh tiga baris. Selisihnya nol.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s6_08.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Keempat volume tetap utuh: tani-data, tani-backup, broker-data, dan broker-log.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s6_09.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Dashboard tanpa kredensial menolak dengan empat ratus satu. Dengan kredensial, dashboard menjawab dua ratus.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s6_10.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Mode SQLite tetap WAL, sinkronus satu. Sensor membuka dua belas koneksi TLS setelah restart, buffer logger tujuh pesan.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s6_11.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Data tetap aman karena volume hidup terpisah dari siklus hidup container.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s6_12.wav"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "mulai": 362.933,
+      "selesai": 544.933,
+      "pembicara": "Azkal",
+      "target": 161.79,
+      "bagian": [
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Sekarang hardening. Audit I tujuh kami jalankan sebelum dan sesudah perubahan.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s7_01.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Hasilnya lima temuan tuntas: F nol satu, F nol tiga, F nol empat, F nol lima, dan F nol tujuh.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s7_02.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Akses MQTT anonim ditolak. Dashboard meminta kredensial. Container berjalan non-root, read-only, tanpa capability. Firewall hanya membuka SSH dan dashboard. SSH memakai kunci, tanpa password, dan user keluar dari grup docker.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s7_03.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Dua temuan baru sebagian: F nol dua, karena broker sudah TLS tetapi dashboard masih HTTP; dan F nol sembilan, karena log koneksi aktif tetapi belum ada rate limit atau IDS.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s7_04.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "F nol delapan belum ditutup: header versi server masih tampil. F nol enam, Secure Boot, tidak dapat diuji di VM SeaBIOS.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s7_05.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Kami tidak mengklaim semua temuan selesai.",
+          "jeda": 0.5,
+          "audio": "suara/azkal/s7_06.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Slide sebelas soal observabilitas. Kami memakai bpftrace untuk membaca tracepoint syscall write.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s7_07.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Probe berjalan lima detik pada lima container, dan menghitung syscall write per nama proses.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s7_08.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Hasil di laporan: python lima puluh dua, mosquitto empat puluh delapan, containerd dua puluh empat, dockerd sebelas, dan containerd shim sembilan.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s7_09.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Urutan ini masuk akal: proses Python menulis ke basis data dan log, mosquitto menulis log koneksi, runtime menulis metadata.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s7_10.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Ini atribusi awal, bukan sensor produksi. Demo belum memisahkan write ke basis data, log, socket, dan pipe.",
+          "jeda": 0.5,
+          "audio": "suara/azkal/s7_11.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Kita buktikan di terminal.",
+          "jeda": 0.3,
+          "audio": "suara/azkal/s7_12.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Dashboard tanpa kredensial menolak: empat ratus satu.",
+          "jeda": 0.4,
+          "audio": "suara/azkal/s7_13.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Dengan kredensial, diterima: dua ratus.",
+          "jeda": 0.6,
+          "audio": "suara/azkal/s7_14.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Lalu basis data: jumlah baris delapan puluh tujuh ribu lima ratus empat puluh sembilan, journal mode wal.",
+          "jeda": 1.0,
+          "audio": "suara/azkal/s7_15.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Terakhir, bpftrace menghitung syscall write per proses.",
+          "jeda": 0.5,
+          "audio": "suara/azkal/s7_16.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Probe berjalan beberapa detik, lalu dihentikan dengan Ctrl C.",
+          "jeda": 0.8,
+          "audio": "suara/azkal/s7_17.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Angka berubah tiap run. Di klip ini: python sembilan puluh empat, mosquitto delapan puluh lima, containerd tujuh puluh sembilan, dockerd empat puluh delapan, containerd shim empat puluh.",
+          "jeda": 0.5,
+          "audio": "suara/azkal/s7_18.wav"
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "mulai": 544.933,
+      "selesai": 593.933,
+      "pembicara": "Dendy",
+      "target": 43.12,
+      "bagian": [
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Untuk hasil kami, tulis disk turun 88% tanpa kehilangan pesan.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s8_04.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Memori aman tanpa swap.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s8_05.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "RTO dan RPO jauh di bawah target.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s8_06.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Data bertahan setelah container dibuat ulang.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s8_07.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Dan 5 temuan keamanan tuntas.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s8_08.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Sisanya adalah HTTPS, dashboard dan rate limit. F-08 dan backup terjadwal.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s8_11.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Keterbatasan: 1 VM, beban 50 node dan pembandingan multivariabel. Angka juga berlaku untuk lingkungan ini, belum untuk perangkat keras aplikasi.",
+          "jeda": 0.3,
+          "audio": "suara/dendy/s8_09.wav"
+        }
+      ],
+      "catatan": "Teks bagian mengikuti rekaman asli Dendy (Meeting 18), transkripsi ASR yang dibersihkan ejaannya; bukan naskah lama. #1-#3 dan #10 tidak terekam dan dihapus; urutan audio: s8_04, s8_05, s8_06, s8_07, s8_08, s8_11, s8_09. Angka '88%' (s8_04) dan kata 'aplikasi' (s8_09) adalah bacaan ASR yang belum pasti."
+    },
+    {
+      "id": "s9",
+      "mulai": 593.933,
+      "selesai": 635.6,
+      "pembicara": "Semua",
+      "target": 36.76,
+      "bagian": [
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Hostname U A S gateway, delapan belas Desember dua ribu dua puluh enam.",
+          "jeda": 0.2,
+          "audio": "suara/dendy/s9_01.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Kernel enam titik satu titik nol, varian cloud, arsitektur amd enam puluh empat, memori sembilan ratus tujuh puluh dua.",
+          "jeda": 0.2,
+          "audio": "suara/dendy/s9_02.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Kelima container berjalan, docker stats di bawah batas, empat volume tetap ada, fire wall aktif.",
+          "jeda": 0.2,
+          "audio": "suara/dendy/s9_03.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Saya Dendy, R satu, Arsitek dan Integrator.",
+          "jeda": 0.2,
+          "audio": "suara/dendy/s9_04.wav"
+        },
+        {
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "teks": "Saya Sangga, R dua, Penyimpanan dan Pemulihan.",
+          "jeda": 0.2,
+          "audio": "suara/sangga/s9_05.wav"
+        },
+        {
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "teks": "Saya Azkal, R tiga, Keamanan.",
+          "jeda": 0.2,
+          "audio": "suara/azkal/s9_06.wav"
+        },
+        {
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "teks": "Terima kasih. Itu TBP dua Gateway Tani.",
+          "jeda": 0.2,
+          "audio": "suara/dendy/s9_07.wav"
+        }
+      ]
+    }
+  ]
+}

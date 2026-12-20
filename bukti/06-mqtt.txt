@@ -1,0 +1,18 @@
+
+$ docker compose exec -T broker mosquitto_sub -t 'tani/sensor/#' -C 3 -W 15
+{"node": "N02", "zona": "A", "suhu": 28.7, "kelembapan_udara": 63.2, "kelembapan_tanah": 31.1, "cahaya": 45721, "waktu_node": "2026-12-18T05:30:40"}
+{"node": "N04", "zona": "B", "suhu": 30.3, "kelembapan_udara": 82.0, "kelembapan_tanah": 18.5, "cahaya": 45129, "waktu_node": "2026-12-18T05:30:40"}
+{"node": "N01", "zona": "A", "suhu": 24.5, "kelembapan_udara": 61.1, "kelembapan_tanah": 16.8, "cahaya": 23724, "waktu_node": "2026-12-18T05:30:40"}
+
+$ docker compose logs --tail=6 sensor
+tani-sensor  | 12 node sensor mulai, broker broker:1883, interval 2.0s
+tani-sensor  | terkirim=187 gagal=0
+tani-sensor  | terkirim=365 gagal=0
+
+$ docker compose logs --tail=6 logger
+tani-logger  | terima=240 simpan=240 gagal=0
+tani-logger  | terima=270 simpan=270 gagal=0
+tani-logger  | terima=300 simpan=300 gagal=0
+tani-logger  | terima=330 simpan=330 gagal=0
+tani-logger  | terima=360 simpan=360 gagal=0
+tani-logger  | terima=390 simpan=390 gagal=0

@@ -1,0 +1,42 @@
+# Gateway Tani — Kelompok 1. Aturan repo: rahasia, media besar, dan artefak VM tidak
+# di-commit. Data mentah (bukti/, bukti-tbp2/), kode, konfigurasi non-rahasia, dokumen
+# PDF/DOCX, README, notulen, dan lembar-kontribusi tetap masuk.
+
+# --- VM: disk image, kunci SSH, pidfile, log & seed cloud-init ---
+vm/*.qcow2
+vm/*.pid
+vm/console.log
+vm/seed/*
+!vm/seed/.gitkeep
+vm/id_ed25519*
+vm/*.pem
+
+# --- Rahasia: private key, password MQTT, htpasswd (template *.example tetap masuk) ---
+conf/certs/*.key
+conf/certs/*.csr
+conf/certs/*.srl
+conf/mqtt/*pass*
+!conf/mqtt/*.example
+conf/htpasswd
+.env
+.env.*
+
+# --- Python ---
+.venv/
+__pycache__/
+*.pyc
+
+# --- Media besar: video/audio (ada di Drive/YouTube, bukan repo) ---
+*.mp4
+*.wav
+*.mov
+*.mkv
+*.mp3
+dokumen/suara/
+
+# --- Image & arsip besar (> 10 MB) ---
+*.qcow2
+*.zip
+*.tar.gz
+*.tgz
+*.7z

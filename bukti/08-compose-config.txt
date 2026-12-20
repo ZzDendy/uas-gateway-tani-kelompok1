@@ -1,0 +1,179 @@
+
+$ docker compose config
+name: gateway-tani
+services:
+  api:
+    deploy:
+      resources:
+        limits:
+          cpus: 0.5
+          memory: "134217728"
+    restart: unless-stopped
+    container_name: tani-api
+    environment:
+      TANI_DB: /data/tani.db
+      TANI_DELAY_MS: "10"
+      TANI_HOST: 0.0.0.0
+      TANI_PORT: "5000"
+      TZ: Asia/Jakarta
+    image: gateway-tani-api:1
+    networks:
+      default: null
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m
+    volumes:
+      - type: volume
+        source: tani-data
+        target: /data
+        volume: {}
+    build:
+      context: /opt/proyek
+      dockerfile: docker/api.Dockerfile
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/status',
+          timeout=3)
+      timeout: 5s
+      interval: 10s
+      retries: 6
+      start_period: 20s
+  broker:
+    deploy:
+      resources:
+        limits:
+          cpus: 0.25
+          memory: "67108864"
+    restart: unless-stopped
+    container_name: tani-broker
+    image: eclipse-mosquitto:2
+    networks:
+      default: null
+    read_only: true
+    volumes:
+      - type: bind
+        source: /opt/proyek/conf/mosquitto.conf
+        target: /mosquitto/config/mosquitto.conf
+        read_only: true
+        bind: {}
+      - type: volume
+        source: broker-data
+        target: /mosquitto/data
+        volume: {}
+      - type: volume
+        source: broker-log
+        target: /mosquitto/log
+        volume: {}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mosquitto_sub -h 127.0.0.1 -t '$$SYS/broker/uptime' -C 1 -W 3 >/dev/null
+          2>&1
+      timeout: 5s
+      interval: 15s
+      retries: 5
+  dashboard:
+    deploy:
+      resources:
+        limits:
+          cpus: 0.25
+          memory: "67108864"
+    restart: unless-stopped
+    container_name: tani-dashboard
+    image: gateway-tani-dashboard:1
+    networks:
+      default: null
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:size=16m
+      - /var/run:size=1m
+      - /var/log/nginx:size=4m
+    build:
+      context: /opt/proyek
+      dockerfile: docker/dashboard.Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+        required: true
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://127.0.0.1/healthz >/dev/null 2>&1
+      timeout: 5s
+      interval: 15s
+      retries: 3
+    ports:
+      - mode: ingress
+        target: 80
+        published: "8080"
+        protocol: tcp
+  logger:
+    deploy:
+      resources:
+        limits:
+          cpus: 0.25
+          memory: "67108864"
+    restart: unless-stopped
+    container_name: tani-logger
+    environment:
+      MQTT_HOST: broker
+      MQTT_PORT: "1883"
+      TANI_URL: http://api:5000/api/sensor
+      TZ: Asia/Jakarta
+    image: gateway-tani-logger:1
+    networks:
+      default: null
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m
+    build:
+      context: /opt/proyek
+      dockerfile: docker/logger.Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+        required: true
+      broker:
+        condition: service_healthy
+        required: true
+  sensor:
+    deploy:
+      resources:
+        limits:
+          cpus: 0.25
+          memory: "67108864"
+    restart: unless-stopped
+    container_name: tani-sensor
+    environment:
+      DURASI: "0"
+      INTERVAL: "2"
+      MQTT_HOST: broker
+      MQTT_PORT: "1883"
+      NODE_COUNT: "12"
+      TZ: Asia/Jakarta
+    image: gateway-tani-sensor:1
+    networks:
+      default: null
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m
+    build:
+      context: /opt/proyek
+      dockerfile: docker/sensor.Dockerfile
+    depends_on:
+      broker:
+        condition: service_healthy
+        required: true
+networks:
+  default:
+    name: gateway-tani_default
+volumes:
+  broker-data:
+    name: gateway-tani_broker-data
+  broker-log:
+    name: gateway-tani_broker-log
+  tani-data:
+    name: gateway-tani_tani-data

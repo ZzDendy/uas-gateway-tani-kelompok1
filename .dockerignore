@@ -1,0 +1,9 @@
+vm/
+bukti/
+dokumen/
+notulen/
+*.qcow2
+*.log
+conf/certs/*.key
+conf/mqtt/*.pass
+conf/mqtt/passwd

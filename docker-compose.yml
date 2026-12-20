@@ -1,0 +1,231 @@
+# Gateway IoT Smart Farming - Proyek UAS Sistem Operasi Kelas C.
+# TBP-2: MQTT TLS 8883 + autentikasi/ACL, container non-root tanpa capability,
+# log dibatasi, dan volume backup untuk uji pemulihan.
+name: gateway-tani
+
+services:
+  broker:
+    image: eclipse-mosquitto:2
+    container_name: tani-broker
+    restart: unless-stopped
+    read_only: true
+    user: "1883:1883"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./conf/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - broker-data:/mosquitto/data
+      - broker-log:/mosquitto/log
+    secrets:
+      - ca_crt
+      - broker_crt
+      - broker_key
+      - mqtt_passwd
+      - mqtt_acl
+      - logger_pass
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 64M
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "1"
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h 127.0.0.1 -p 8883 --cafile /run/secrets/ca_crt -u logger -P \"$$(cat /run/secrets/logger_pass)\" -t '$$SYS/broker/uptime' -C 1 -W 3 >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: gateway-tani-api:1
+    container_name: tani-api
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=8m
+    environment:
+      TANI_DB: /data/tani.db
+      TANI_HOST: 0.0.0.0
+      TANI_PORT: "5000"
+      TANI_DELAY_MS: "10"
+      TANI_LOG_DIR: /tmp/tani
+      TZ: Asia/Jakarta
+    volumes:
+      - tani-data:/data
+      - tani-backup:/backup
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 128M
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "1"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/status', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/dashboard.Dockerfile
+    image: gateway-tani-dashboard:1
+    container_name: tani-dashboard
+    restart: unless-stopped
+    read_only: true
+    user: "101:101"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /var/cache/nginx:size=16m,mode=1777
+      - /var/run:size=1m,mode=1777
+      - /var/log/nginx:size=4m,mode=1777
+    ports:
+      - "8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 64M
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "1"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  logger:
+    build:
+      context: .
+      dockerfile: docker/logger.Dockerfile
+    image: gateway-tani-logger:1
+    container_name: tani-logger
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 15s
+    tmpfs:
+      - /tmp:size=8m
+    environment:
+      MQTT_HOST: broker
+      MQTT_PORT: "8883"
+      MQTT_TLS: "1"
+      MQTT_CA: /run/secrets/ca_crt
+      MQTT_USER: logger
+      MQTT_PASS_FILE: /run/secrets/logger_pass
+      TANI_URL: http://api:5000/api/sensor/batch
+      BATCH_SIZE: "25"
+      FLUSH_MS: "1000"
+      TANI_LOG_DIR: /tmp/tani
+      TZ: Asia/Jakarta
+    secrets:
+      - ca_crt
+      - logger_pass
+    depends_on:
+      broker:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 64M
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "1"
+
+  sensor:
+    build:
+      context: .
+      dockerfile: docker/sensor.Dockerfile
+    image: gateway-tani-sensor:1
+    container_name: tani-sensor
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=8m
+    environment:
+      MQTT_HOST: broker
+      MQTT_PORT: "8883"
+      MQTT_TLS: "1"
+      MQTT_CA: /run/secrets/ca_crt
+      MQTT_USER: sensor
+      MQTT_PASS_FILE: /run/secrets/sensor_pass
+      NODE_COUNT: "12"
+      INTERVAL: "2"
+      DURASI: "0"
+      TZ: Asia/Jakarta
+    secrets:
+      - ca_crt
+      - sensor_pass
+    depends_on:
+      broker:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 64M
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "1"
+
+volumes:
+  tani-data:
+  tani-backup:
+  broker-data:
+  broker-log:
+
+secrets:
+  ca_crt:
+    file: ./conf/certs/ca.crt
+  broker_crt:
+    file: ./conf/certs/broker.crt
+  broker_key:
+    file: ./conf/certs/broker.key
+  mqtt_passwd:
+    file: ./conf/mqtt/passwd
+  mqtt_acl:
+    file: ./conf/mqtt/acl
+  sensor_pass:
+    file: ./conf/mqtt/sensor.pass
+  logger_pass:
+    file: ./conf/mqtt/logger.pass

@@ -1,0 +1,133 @@
+
+=== IDENTITAS ===
+
+$ hostname
+uas-gateway
+
+$ date -Is
+2026-12-18T06:24:10+07:00
+
+$ sudo docker compose ps
+NAME             IMAGE                      COMMAND                  SERVICE     CREATED          STATUS                    PORTS
+tani-api         gateway-tani-api:1         "sh -c '[ -f /data/t…"   api         45 seconds ago   Up 24 seconds (healthy)   5000/tcp
+tani-broker      eclipse-mosquitto:2        "/docker-entrypoint.…"   broker      59 minutes ago   Up 2 minutes (healthy)    1883/tcp
+tani-dashboard   gateway-tani-dashboard:1   "/docker-entrypoint.…"   dashboard   59 minutes ago   Up 2 minutes (healthy)    0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+tani-logger      gateway-tani-logger:1      "python -u /app/logg…"   logger      35 seconds ago   Up 18 seconds             
+tani-sensor      gateway-tani-sensor:1      "python -u /app/sens…"   sensor      54 minutes ago   Up 2 minutes              
+
+=== PORT DAN PROSES ===
+
+$ sudo ss -tulpn
+Netid State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess                                   
+udp   UNCONN 0      0          127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=20))
+udp   UNCONN 0      0       127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=18))
+udp   UNCONN 0      0      10.0.2.15%ens3:68        0.0.0.0:*    users:(("systemd-network",pid=245,fd=18))
+udp   UNCONN 0      0             0.0.0.0:5355      0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=11))
+udp   UNCONN 0      0                [::]:5355         [::]:*    users:(("systemd-resolve",pid=358,fd=13))
+tcp   LISTEN 0      4096          0.0.0.0:5355      0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=12))
+tcp   LISTEN 0      4096       127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=21))
+tcp   LISTEN 0      128           0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=379,fd=3))            
+tcp   LISTEN 0      4096          0.0.0.0:8080      0.0.0.0:*    users:(("docker-proxy",pid=981,fd=8))    
+tcp   LISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=358,fd=19))
+tcp   LISTEN 0      4096             [::]:5355         [::]:*    users:(("systemd-resolve",pid=358,fd=14))
+tcp   LISTEN 0      128              [::]:22           [::]:*    users:(("sshd",pid=379,fd=4))            
+tcp   LISTEN 0      4096             [::]:8080         [::]:*    users:(("docker-proxy",pid=993,fd=8))    
+
+=== KONFIGURASI MQTT ===
+
+$ grep direktif keamanan mosquitto.conf
+listener 1883
+allow_anonymous true
+
+=== PUBLISH TANPA KREDENSIAL ===
+HASIL: publish anonim BERHASIL
+
+=== SUBSCRIBE TANPA KREDENSIAL ===
+{"node": "N01", "zona": "A", "suhu": 28.3, "kelembapan_udara": 74.4, "kelembapan_tanah": 15.0, "cahaya": 44552, "waktu_node": "2026-12-18T06:24:13"}
+HASIL: subscribe anonim BERHASIL
+
+=== TLS 8883 ===
+HASIL: port 8883 tidak terbuka: [Errno 111] Connection refused
+
+=== DASHBOARD TANPA AUTENTIKASI ===
+
+$ curl / dan /api/status tanpa kredensial
+GET / -> HTTP 200
+GET /api/status -> HTTP 200
+
+=== IDENTITAS DAN CAP CONTAINER ===
+/tani-broker User= Readonly=true CapDrop=[] SecurityOpt=[]
+/tani-api User=tani Readonly=true CapDrop=[] SecurityOpt=[]
+/tani-dashboard User= Readonly=true CapDrop=[] SecurityOpt=[]
+/tani-logger User=mqttlogger Readonly=true CapDrop=[] SecurityOpt=[]
+/tani-sensor User=nodesensor Readonly=true CapDrop=[] SecurityOpt=[]
+
+$ docker top tani-dashboard
+PID                 USER                COMMAND
+849                 root                nginx
+1039                message+            nginx
+1040                message+            nginx
+
+=== KONFIGURASI SSH ===
+
+$ sshd -T
+maxauthtries 6
+clientaliveinterval 120
+permitrootlogin without-password
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+x11forwarding yes
+allowtcpforwarding yes
+
+=== FIREWALL ===
+
+$ ufw status verbose
+ufw tidak terpasang
+
+$ iptables -S
+-P INPUT ACCEPT
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-N DOCKER
+-N DOCKER-BRIDGE
+-N DOCKER-CT
+-N DOCKER-FORWARD
+-N DOCKER-INTERNAL
+-N DOCKER-USER
+-A FORWARD -j DOCKER-USER
+-A FORWARD -j DOCKER-FORWARD
+-A DOCKER -d 172.18.0.4/32 ! -i br-1e88bbb23320 -o br-1e88bbb23320 -p tcp -m tcp --dport 80 -j ACCEPT
+-A DOCKER ! -i br-1e88bbb23320 -o br-1e88bbb23320 -j DROP
+-A DOCKER ! -i docker0 -o docker0 -j DROP
+-A DOCKER-BRIDGE -o br-1e88bbb23320 -j DOCKER
+-A DOCKER-BRIDGE -o docker0 -j DOCKER
+-A DOCKER-CT -o br-1e88bbb23320 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A DOCKER-CT -o docker0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A DOCKER-FORWARD -j DOCKER-CT
+-A DOCKER-FORWARD -j DOCKER-INTERNAL
+
+=== GROUP DOCKER ===
+
+$ id dendy
+uid=1000(dendy) gid=1000(dendy) groups=1000(dendy),27(sudo),994(docker)
+
+=== PEMBARUAN ===
+
+$ unattended-upgrades
+enabled
+active
+
+$ jumlah paket upgradable
+4
+
+=== BATAS LOG DAN CAP DI COMPOSE ===
+    read_only: true
+    read_only: true
+        read_only: true
+    read_only: true
+    read_only: true
+    read_only: true
+
+=== SELESAI ===
+2026-12-18T06:24:14+07:00

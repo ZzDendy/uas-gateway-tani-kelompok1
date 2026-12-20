@@ -1,0 +1,17 @@
+
+$ jumlah baris tabel pembacaan sebelum
+5628
+
+$ tunggu 30 detik (12 node x 2 detik)
+
+$ jumlah baris tabel pembacaan sesudah
+5808
+
+$ selisih
+180 baris dalam 30 detik
+
+$ docker compose logs --tail=4 logger
+tani-logger  | terima=480 simpan=480 gagal=0
+tani-logger  | terima=510 simpan=510 gagal=0
+tani-logger  | terima=540 simpan=540 gagal=0
+tani-logger  | terima=570 simpan=570 gagal=0

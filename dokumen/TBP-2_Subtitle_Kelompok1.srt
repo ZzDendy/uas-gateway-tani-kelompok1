@@ -1,0 +1,443 @@
+1
+00:00:00,150 --> 00:00:08,415
+Saya Dendy, R satu, Arsitek dan
+Integrator, Kelompok satu, kelas C, Sistem
+Operasi.
+
+2
+00:00:08,615 --> 00:00:11,215
+Sangga, R dua, Penyimpanan dan Pemulihan.
+
+3
+00:00:11,415 --> 00:00:13,135
+Azkal, R tiga, Keamanan.
+
+4
+00:00:13,335 --> 00:00:21,155
+TBP dua Gateway Tani, di VM U A S gateway,
+delapan belas Desember dua ribu dua puluh
+enam.
+
+5
+00:00:22,850 --> 00:00:32,545
+Selamat pagi. Ini paparan TBP dua proyek
+Gateway Tani, dari Kelompok satu, kelas C,
+mata kuliah Sistem Operasi.
+
+6
+00:00:32,945 --> 00:00:38,665
+TBP dua adalah tahap prototipe, pengujian,
+dan hardening gateway IoT pertanian
+berbasis Linux.
+
+7
+00:00:39,065 --> 00:00:45,560
+Semua pengujian kami jalankan di satu VM
+dengan hostname U A S gateway, pada
+delapan belas Desember dua ribu dua puluh
+enam.
+
+8
+00:00:45,960 --> 00:01:02,040
+Video ini berisi dua belas slide dan tiga
+klip demo. Kita bahas arsitektur lima
+container, metode uji lima puluh node,
+kinerja, memori, pemulihan, persistensi,
+dan hardening.
+
+9
+00:01:02,440 --> 00:01:05,750
+Setiap angka berasal dari transkrip bukti
+pengujian.
+
+10
+00:01:09,350 --> 00:01:18,189
+Gateway pertanian menulis data sensor ke
+disk terus-menerus, sementara penyimpanan
+edge mudah aus.
+
+11
+00:01:18,489 --> 00:01:30,926
+Memori VM hanya 972 MiB tanpa swap, dan
+broker awal terbuka tanpa TLS maupun
+autentikasi.
+
+12
+00:01:31,226 --> 00:01:47,944
+Kami menguji apakah optimasi menurunkan
+tulis disk tanpa mengorbankan throughput,
+apakah data selamat saat container dibuat
+ulang, dan apakah sistem pulih setelah
+basis data rusak.
+
+13
+00:01:53,850 --> 00:01:59,720
+Ada 5 container di 1 VM, QEMU atau KVM.
+
+14
+00:02:00,020 --> 00:02:08,962
+Sensor mengirim ke broker lewat TLS 8883
+dengan kredensial dan ACL.
+
+15
+00:02:09,262 --> 00:02:15,162
+Logger menyimpan batch ke SQLite, WAL di
+volume.
+
+16
+00:02:15,462 --> 00:02:23,900
+API menyajikan data dan dashboard NGINX,
+NGINX, NGINX meminta basic auth.
+
+17
+00:02:24,200 --> 00:02:30,892
+Rootfs read-only, semua capability
+dilepas, dan hanya dashboard yang terbuka
+ke host.
+
+18
+00:02:31,192 --> 00:02:38,574
+Isolasi berlapis: VM sebagai batas host,
+container sebagai pemisah layanannya.
+
+19
+00:02:45,283 --> 00:02:55,268
+Beban 50 node virtual, 1 pesan per detik
+per node, 60 detik, 3 ulangan tiap
+kondisi.
+
+20
+00:02:55,568 --> 00:03:05,728
+Baseline MQTT 1883, polos, tanpa LT, tanpa
+TLS dan autentikasi.
+
+21
+00:03:06,028 --> 00:03:17,454
+Optimasi memakai TLS 8883, ACL, batch 25
+pesan atau 1000 ms, WAL dan batas log.
+
+22
+00:03:17,754 --> 00:03:26,047
+Baseline dan optimasi berbeda lebih dari
+satu variabel, jadi selisih kami bahas
+sebagai gabungan perubahan.
+
+23
+00:03:31,783 --> 00:03:36,063
+Throughput empat puluh sembilan koma tujuh
+empat pesan per detik, loss nol persen.
+
+24
+00:03:36,363 --> 00:03:44,163
+Tulis disk per jendela uji turun delapan
+puluh delapan koma empat persen: tiga
+ratus sembilan puluh satu koma empat
+sembilan ke empat puluh lima koma nol
+delapan mebi byte.
+
+25
+00:03:44,463 --> 00:03:51,863
+Latensi rata-rata turun dari dua puluh
+tiga koma tujuh ke tiga belas koma tiga
+milidetik; maksimum tiga ratus empat puluh
+dua koma tiga ke delapan belas koma satu.
+
+26
+00:03:52,163 --> 00:03:56,923
+Median hampir sama: dua belas koma lima
+lima dan tiga belas koma satu dua
+milidetik.
+
+27
+00:03:57,223 --> 00:04:02,303
+Puncak API: lima puluh tiga koma sembilan
+puluh dari seratus dua puluh delapan mebi
+byte.
+
+28
+00:04:02,603 --> 00:04:10,163
+Logger tiga puluh satu koma empat lima
+dari enam puluh empat, sensor tiga puluh
+koma lima tujuh, broker dua puluh koma
+satu dua, dashboard empat belas koma
+sembilan dua.
+
+29
+00:04:10,463 --> 00:04:16,743
+Total seratus lima puluh koma sembilan
+enam dari tiga ratus delapan puluh empat.
+Cadangan memori nol, oom kill nol.
+
+30
+00:04:17,043 --> 00:04:21,403
+Tulis disk per jam: dua puluh dua koma
+enam puluh ke dua koma enam puluh tiga
+gibi byte.
+
+31
+00:04:21,703 --> 00:04:28,703
+Log json-file dibatasi satu mebi byte per
+berkas; access log en jin eks mati; log
+API dan logger ke tmpfs.
+
+32
+00:04:29,003 --> 00:04:33,523
+Log terbesar di broker: seratus lima puluh
+tujuh ribu tiga ratus dua puluh delapan
+byte.
+
+33
+00:04:33,723 --> 00:04:37,443
+Header versi server belum disembunyikan, F
+nol delapan terbuka.
+
+34
+00:04:37,643 --> 00:04:45,603
+Rotasi log API dan logger dua ratus lima
+puluh enam kibibyte kali dua di tmpfs.
+SQLite WAL sinkronus satu mengurangi fsync
+tanpa kehilangan data.
+
+35
+00:04:56,283 --> 00:05:01,923
+Tiap trial: backup online, tulis tiga
+puluh detik, rusak empat ribu sembilan
+puluh enam byte, restore.
+
+36
+00:05:02,223 --> 00:05:08,343
+RPO rata-rata empat puluh tiga koma nol
+empat tujuh detik, RTO rata-rata delapan
+belas koma dua lima lima detik.
+
+37
+00:05:08,643 --> 00:05:11,883
+Target RTO lima belas menit, RPO satu jam.
+Terpenuhi.
+
+38
+00:05:12,183 --> 00:05:18,223
+Jumlah baris dan SHA dua ratus lima puluh
+enam cocok. Dashboard balas dua ratus;
+tiga puluh enam baris baru masuk.
+
+39
+00:05:18,523 --> 00:05:22,323
+RPO itu mengikuti jendela backup tiga
+puluh detik, bukan interval produksi.
+
+40
+00:05:22,823 --> 00:05:26,983
+Saya Azkal. Sekarang uji persistensi.
+
+41
+00:05:27,283 --> 00:05:36,208
+Kami menjalankan compose down tanpa opsi
+v, lalu compose up. Container dibuat
+ulang, tetapi volume bernama tidak
+dihapus.
+
+42
+00:05:36,508 --> 00:05:45,827
+Jumlah baris pembacaan sebelum dan sesudah
+sama: lima puluh lima ribu lima ratus
+sembilan puluh tiga baris. Selisihnya nol.
+
+43
+00:05:46,127 --> 00:05:51,817
+Keempat volume tetap utuh: tani-data,
+tani-backup, broker-data, dan broker-log.
+
+44
+00:05:52,117 --> 00:05:59,827
+Dashboard tanpa kredensial menolak dengan
+empat ratus satu. Dengan kredensial,
+dashboard menjawab dua ratus.
+
+45
+00:06:00,127 --> 00:06:09,980
+Mode SQLite tetap WAL, sinkronus satu.
+Sensor membuka dua belas koneksi TLS
+setelah restart, buffer logger tujuh
+pesan.
+
+46
+00:06:10,280 --> 00:06:15,425
+Data tetap aman karena volume hidup
+terpisah dari siklus hidup container.
+
+47
+00:06:25,783 --> 00:06:33,088
+Sekarang hardening. Audit I tujuh kami
+jalankan sebelum dan sesudah perubahan.
+
+48
+00:06:33,388 --> 00:06:41,945
+Hasilnya lima temuan tuntas: F nol satu, F
+nol tiga, F nol empat, F nol lima, dan F
+nol tujuh.
+
+49
+00:06:42,245 --> 00:07:01,773
+Akses MQTT anonim ditolak. Dashboard
+meminta kredensial. Container berjalan
+non-root, read-only, tanpa capability.
+Firewall hanya membuka SSH dan dashboard.
+SSH memakai kunci, tanpa password, dan
+user keluar dari grup docker.
+
+50
+00:07:02,073 --> 00:07:18,091
+Dua temuan baru sebagian: F nol dua,
+karena broker sudah TLS tetapi dashboard
+masih HTTP; dan F nol sembilan, karena log
+koneksi aktif tetapi belum ada rate limit
+atau IDS.
+
+51
+00:07:18,391 --> 00:07:28,334
+F nol delapan belum ditutup: header versi
+server masih tampil. F nol enam, Secure
+Boot, tidak dapat diuji di VM SeaBIOS.
+
+52
+00:07:28,634 --> 00:07:31,143
+Kami tidak mengklaim semua temuan selesai.
+
+53
+00:07:31,643 --> 00:07:41,253
+Slide sebelas soal observabilitas. Kami
+memakai bpftrace untuk membaca tracepoint
+syscall write.
+
+54
+00:07:41,553 --> 00:07:48,763
+Probe berjalan lima detik pada lima
+container, dan menghitung syscall write
+per nama proses.
+
+55
+00:07:49,063 --> 00:08:00,978
+Hasil di laporan: python lima puluh dua,
+mosquitto empat puluh delapan, containerd
+dua puluh empat, dockerd sebelas, dan
+containerd shim sembilan.
+
+56
+00:08:01,278 --> 00:08:10,263
+Urutan ini masuk akal: proses Python
+menulis ke basis data dan log, mosquitto
+menulis log koneksi, runtime menulis
+metadata.
+
+57
+00:08:10,563 --> 00:08:20,743
+Ini atribusi awal, bukan sensor produksi.
+Demo belum memisahkan write ke basis data,
+log, socket, dan pipe.
+
+58
+00:08:21,243 --> 00:08:22,863
+Kita buktikan di terminal.
+
+59
+00:08:23,163 --> 00:08:27,130
+Dashboard tanpa kredensial menolak: empat
+ratus satu.
+
+60
+00:08:27,530 --> 00:08:30,805
+Dengan kredensial, diterima: dua ratus.
+
+61
+00:08:31,405 --> 00:08:40,288
+Lalu basis data: jumlah baris delapan
+puluh tujuh ribu lima ratus empat puluh
+sembilan, journal mode wal.
+
+62
+00:08:41,288 --> 00:08:46,628
+Terakhir, bpftrace menghitung syscall
+write per proses.
+
+63
+00:08:47,128 --> 00:08:51,781
+Probe berjalan beberapa detik, lalu
+dihentikan dengan Ctrl C.
+
+64
+00:08:52,581 --> 00:09:07,071
+Angka berubah tiap run. Di klip ini:
+python sembilan puluh empat, mosquitto
+delapan puluh lima, containerd tujuh puluh
+sembilan, dockerd empat puluh delapan,
+containerd shim empat puluh.
+
+65
+00:09:27,783 --> 00:09:33,881
+Untuk hasil kami, tulis disk turun 88%
+tanpa kehilangan pesan.
+
+66
+00:09:34,181 --> 00:09:36,033
+Memori aman tanpa swap.
+
+67
+00:09:36,333 --> 00:09:39,245
+RTO dan RPO jauh di bawah target.
+
+68
+00:09:39,545 --> 00:09:42,618
+Data bertahan setelah container dibuat
+ulang.
+
+69
+00:09:42,918 --> 00:09:45,773
+Dan 5 temuan keamanan tuntas.
+
+70
+00:09:46,073 --> 00:09:55,491
+Sisanya adalah HTTPS, dashboard dan rate
+limit. F-08 dan backup terjadwal.
+
+71
+00:09:55,791 --> 00:10:10,398
+Keterbatasan: 1 VM, beban 50 node dan
+pembandingan multivariabel. Angka juga
+berlaku untuk lingkungan ini, belum untuk
+perangkat keras aplikasi.
+
+72
+00:10:16,783 --> 00:10:22,803
+Hostname U A S gateway, delapan belas
+Desember dua ribu dua puluh enam.
+
+73
+00:10:23,003 --> 00:10:33,468
+Kernel enam titik satu titik nol, varian
+cloud, arsitektur amd enam puluh empat,
+memori sembilan ratus tujuh puluh dua.
+
+74
+00:10:33,668 --> 00:10:42,098
+Kelima container berjalan, docker stats di
+bawah batas, empat volume tetap ada, fire
+wall aktif.
+
+75
+00:10:42,298 --> 00:10:46,513
+Saya Dendy, R satu, Arsitek dan
+Integrator.
+
+76
+00:10:46,713 --> 00:10:49,953
+Saya Sangga, R dua, Penyimpanan dan
+Pemulihan.
+
+77
+00:10:50,153 --> 00:10:52,168
+Saya Azkal, R tiga, Keamanan.
+
+78
+00:10:52,368 --> 00:10:56,203
+Terima kasih. Itu TBP dua Gateway Tani.

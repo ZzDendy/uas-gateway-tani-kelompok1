@@ -1,0 +1,478 @@
+{
+  "baseline": {
+    "runs": [
+      {
+        "label": "baseline",
+        "rep": 1,
+        "file": "bukti-tbp2/kinerja-baseline-1.txt",
+        "t0": 1797550628.0894482,
+        "t1": 1797550688.4311955,
+        "durasi": 60.34174728393555,
+        "db_awal": 32855,
+        "db_akhir": 35891,
+        "db_delta": 3036,
+        "logger_awal": [
+          11816,
+          11803,
+          12
+        ],
+        "logger_akhir": [
+          14825,
+          14813,
+          12
+        ],
+        "terima_delta": 3009,
+        "simpan_delta": 3010,
+        "gagal_delta": 0,
+        "buffer_awal_estimasi": 1,
+        "throughput_msg_s": 49.8659739805226,
+        "simpan_efektif": 3009,
+        "loss_pct": 0.0,
+        "disk_awal": 2403225,
+        "disk_akhir": 3214041,
+        "disk_mib": 395.90625,
+        "disk_mib_jam": 23619.841389303616,
+        "sensor_terkirim": 3286,
+        "sensor_gagal": 0,
+        "stats": {
+          "sensor-load": {
+            "sampel": 11,
+            "cpu_rata": 1.67,
+            "mem_maks": 26.77,
+            "pids_maks": 101
+          },
+          "tani-api": {
+            "sampel": 11,
+            "cpu_rata": 11.75,
+            "mem_maks": 19.16,
+            "pids_maks": 1
+          },
+          "tani-broker": {
+            "sampel": 11,
+            "cpu_rata": 0.54,
+            "mem_maks": 7.7,
+            "pids_maks": 1
+          },
+          "tani-dashboard": {
+            "sampel": 11,
+            "cpu_rata": 0.0,
+            "mem_maks": 4.86,
+            "pids_maks": 3
+          },
+          "tani-logger": {
+            "sampel": 11,
+            "cpu_rata": 5.34,
+            "mem_maks": 15.96,
+            "pids_maks": 2
+          }
+        },
+        "lat_n": 20,
+        "lat_mean": 0.0295116,
+        "lat_median": 0.0126695,
+        "lat_max": 0.342346
+      },
+      {
+        "label": "baseline",
+        "rep": 2,
+        "file": "bukti-tbp2/kinerja-baseline-2.txt",
+        "t0": 1797550703.8887582,
+        "t1": 1797550765.3169987,
+        "durasi": 61.42824053764343,
+        "db_awal": 36141,
+        "db_akhir": 39169,
+        "db_delta": 3028,
+        "logger_awal": [
+          15102,
+          15089,
+          12
+        ],
+        "logger_akhir": [
+          18103,
+          18091,
+          12
+        ],
+        "terima_delta": 3001,
+        "simpan_delta": 3002,
+        "gagal_delta": 0,
+        "buffer_awal_estimasi": 1,
+        "throughput_msg_s": 48.853751527540126,
+        "simpan_efektif": 3001,
+        "loss_pct": 0.0,
+        "disk_awal": 3543193,
+        "disk_akhir": 4608913,
+        "disk_mib": 520.37109375,
+        "disk_mib_jam": 30496.330695846864,
+        "sensor_terkirim": 3278,
+        "sensor_gagal": 0,
+        "stats": {
+          "sensor-load": {
+            "sampel": 11,
+            "cpu_rata": 1.56,
+            "mem_maks": 33.6,
+            "pids_maks": 101
+          },
+          "tani-api": {
+            "sampel": 11,
+            "cpu_rata": 9.11,
+            "mem_maks": 27.47,
+            "pids_maks": 1
+          },
+          "tani-broker": {
+            "sampel": 11,
+            "cpu_rata": 0.54,
+            "mem_maks": 7.35,
+            "pids_maks": 1
+          },
+          "tani-dashboard": {
+            "sampel": 11,
+            "cpu_rata": 0.0,
+            "mem_maks": 5.43,
+            "pids_maks": 3
+          },
+          "tani-logger": {
+            "sampel": 11,
+            "cpu_rata": 5.24,
+            "mem_maks": 24.14,
+            "pids_maks": 2
+          }
+        },
+        "lat_n": 20,
+        "lat_mean": 0.02900635,
+        "lat_median": 0.012524,
+        "lat_max": 0.341079
+      },
+      {
+        "label": "baseline",
+        "rep": 3,
+        "file": "bukti-tbp2/kinerja-baseline-3.txt",
+        "t0": 1797550779.0840688,
+        "t1": 1797550839.7291806,
+        "durasi": 60.64511179924011,
+        "db_awal": 39419,
+        "db_akhir": 42420,
+        "db_delta": 3001,
+        "logger_awal": [
+          18364,
+          18351,
+          12
+        ],
+        "logger_akhir": [
+          21354,
+          21342,
+          12
+        ],
+        "terima_delta": 2990,
+        "simpan_delta": 2991,
+        "gagal_delta": 0,
+        "buffer_awal_estimasi": 1,
+        "throughput_msg_s": 49.303231724563574,
+        "simpan_efektif": 2990,
+        "loss_pct": 0.0,
+        "disk_awal": 4660289,
+        "disk_akhir": 5189041,
+        "disk_mib": 258.1796875,
+        "disk_mib_jam": 15325.998211972068,
+        "sensor_terkirim": 3251,
+        "sensor_gagal": 0,
+        "stats": {
+          "sensor-load": {
+            "sampel": 11,
+            "cpu_rata": 1.45,
+            "mem_maks": 29.05,
+            "pids_maks": 101
+          },
+          "tani-api": {
+            "sampel": 11,
+            "cpu_rata": 9.27,
+            "mem_maks": 37.7,
+            "pids_maks": 3
+          },
+          "tani-broker": {
+            "sampel": 11,
+            "cpu_rata": 1.38,
+            "mem_maks": 7.41,
+            "pids_maks": 1
+          },
+          "tani-dashboard": {
+            "sampel": 11,
+            "cpu_rata": 0.0,
+            "mem_maks": 4.99,
+            "pids_maks": 3
+          },
+          "tani-logger": {
+            "sampel": 11,
+            "cpu_rata": 5.21,
+            "mem_maks": 24.22,
+            "pids_maks": 2
+          }
+        },
+        "lat_n": 20,
+        "lat_mean": 0.012521299999999999,
+        "lat_median": 0.012466999999999999,
+        "lat_max": 0.013201
+      }
+    ],
+    "avg_durasi": 60.8050332069397,
+    "avg_db_delta": 3021.6666666666665,
+    "avg_terima_delta": 3000,
+    "avg_simpan_delta": 3001,
+    "avg_gagal_delta": 0,
+    "avg_throughput_msg_s": 49.340985744208766,
+    "avg_loss_pct": 0.0,
+    "avg_disk_mib": 391.4856770833333,
+    "avg_disk_mib_jam": 23147.39009904085,
+    "avg_lat_mean": 0.02367975,
+    "avg_lat_median": 0.0125535,
+    "avg_lat_max": 0.23220866666666667,
+    "avg_sensor_terkirim": 3271.6666666666665,
+    "avg_sensor_gagal": 0,
+    "avg_cpu_sensor-load": 1.56,
+    "max_mem_sensor-load": 33.6,
+    "avg_cpu_tani-api": 10.043333333333333,
+    "max_mem_tani-api": 37.7,
+    "avg_cpu_tani-broker": 0.82,
+    "max_mem_tani-broker": 7.7,
+    "avg_cpu_tani-dashboard": 0.0,
+    "max_mem_tani-dashboard": 5.43,
+    "avg_cpu_tani-logger": 5.263333333333334,
+    "max_mem_tani-logger": 24.22
+  },
+  "optimasi": {
+    "runs": [
+      {
+        "label": "optimasi",
+        "rep": 1,
+        "file": "bukti-tbp2/kinerja-optimasi-1.txt",
+        "t0": 1797551234.695479,
+        "t1": 1797551294.8146355,
+        "durasi": 60.1191565990448,
+        "db_awal": 43772,
+        "db_akhir": 46821,
+        "db_delta": 3049,
+        "logger_awal": [
+          1401,
+          1377,
+          0
+        ],
+        "logger_akhir": [
+          4401,
+          4401,
+          0
+        ],
+        "terima_delta": 3000,
+        "simpan_delta": 3024,
+        "gagal_delta": 0,
+        "buffer_awal_estimasi": 24,
+        "throughput_msg_s": 49.90089964182341,
+        "simpan_efektif": 3000,
+        "loss_pct": 0.0,
+        "disk_awal": 5753553,
+        "disk_akhir": 5843977,
+        "disk_mib": 44.15234375,
+        "disk_mib_jam": 2643.890009304047,
+        "sensor_terkirim": 3263,
+        "sensor_gagal": 0,
+        "stats": {
+          "sensor-load": {
+            "sampel": 11,
+            "cpu_rata": 2.01,
+            "mem_maks": 32.29,
+            "pids_maks": 101
+          },
+          "tani-api": {
+            "sampel": 11,
+            "cpu_rata": 3.44,
+            "mem_maks": 38.02,
+            "pids_maks": 2
+          },
+          "tani-broker": {
+            "sampel": 11,
+            "cpu_rata": 0.71,
+            "mem_maks": 8.78,
+            "pids_maks": 1
+          },
+          "tani-dashboard": {
+            "sampel": 11,
+            "cpu_rata": 0.74,
+            "mem_maks": 11.09,
+            "pids_maks": 9
+          },
+          "tani-logger": {
+            "sampel": 11,
+            "cpu_rata": 1.06,
+            "mem_maks": 19.4,
+            "pids_maks": 3
+          }
+        },
+        "lat_n": 20,
+        "lat_mean": 0.01319445,
+        "lat_median": 0.013097000000000001,
+        "lat_max": 0.014547
+      },
+      {
+        "label": "optimasi",
+        "rep": 2,
+        "file": "bukti-tbp2/kinerja-optimasi-2.txt",
+        "t0": 1797551310.9856548,
+        "t1": 1797551371.6185665,
+        "durasi": 60.632911682128906,
+        "db_awal": 47037,
+        "db_akhir": 50059,
+        "db_delta": 3022,
+        "logger_awal": [
+          4644,
+          4617,
+          0
+        ],
+        "logger_akhir": [
+          7639,
+          7639,
+          0
+        ],
+        "terima_delta": 2995,
+        "simpan_delta": 3022,
+        "gagal_delta": 0,
+        "buffer_awal_estimasi": 27,
+        "throughput_msg_s": 49.395615630359934,
+        "simpan_efektif": 2995,
+        "loss_pct": 0.0,
+        "disk_awal": 5854785,
+        "disk_akhir": 5948481,
+        "disk_mib": 45.75,
+        "disk_mib_jam": 2716.3465423440007,
+        "sensor_terkirim": 3238,
+        "sensor_gagal": 0,
+        "stats": {
+          "sensor-load": {
+            "sampel": 11,
+            "cpu_rata": 2.33,
+            "mem_maks": 36.89,
+            "pids_maks": 101
+          },
+          "tani-api": {
+            "sampel": 11,
+            "cpu_rata": 5.96,
+            "mem_maks": 27.69,
+            "pids_maks": 1
+          },
+          "tani-broker": {
+            "sampel": 11,
+            "cpu_rata": 0.78,
+            "mem_maks": 9.23,
+            "pids_maks": 1
+          },
+          "tani-dashboard": {
+            "sampel": 11,
+            "cpu_rata": 1.46,
+            "mem_maks": 4.87,
+            "pids_maks": 3
+          },
+          "tani-logger": {
+            "sampel": 11,
+            "cpu_rata": 1.14,
+            "mem_maks": 20.24,
+            "pids_maks": 3
+          }
+        },
+        "lat_n": 20,
+        "lat_mean": 0.0130658,
+        "lat_median": 0.012986500000000002,
+        "lat_max": 0.016107
+      },
+      {
+        "label": "optimasi",
+        "rep": 3,
+        "file": "bukti-tbp2/kinerja-optimasi-3.txt",
+        "t0": 1797551386.880673,
+        "t1": 1797551446.929776,
+        "durasi": 60.049103021621704,
+        "db_awal": 50253,
+        "db_akhir": 53301,
+        "db_delta": 3048,
+        "logger_awal": [
+          7883,
+          7861,
+          0
+        ],
+        "logger_akhir": [
+          10881,
+          10881,
+          0
+        ],
+        "terima_delta": 2998,
+        "simpan_delta": 3020,
+        "gagal_delta": 0,
+        "buffer_awal_estimasi": 22,
+        "throughput_msg_s": 49.92580819934178,
+        "simpan_efektif": 2998,
+        "loss_pct": 0.0,
+        "disk_awal": 5959417,
+        "disk_akhir": 6052241,
+        "disk_mib": 45.32421875,
+        "disk_mib_jam": 2717.2293887761966,
+        "sensor_terkirim": 3242,
+        "sensor_gagal": 0,
+        "stats": {
+          "sensor-load": {
+            "sampel": 11,
+            "cpu_rata": 2.08,
+            "mem_maks": 38.66,
+            "pids_maks": 101
+          },
+          "tani-api": {
+            "sampel": 11,
+            "cpu_rata": 5.75,
+            "mem_maks": 37.71,
+            "pids_maks": 2
+          },
+          "tani-broker": {
+            "sampel": 11,
+            "cpu_rata": 0.72,
+            "mem_maks": 9.43,
+            "pids_maks": 1
+          },
+          "tani-dashboard": {
+            "sampel": 11,
+            "cpu_rata": 0.23,
+            "mem_maks": 14.04,
+            "pids_maks": 9
+          },
+          "tani-logger": {
+            "sampel": 11,
+            "cpu_rata": 1.05,
+            "mem_maks": 20.26,
+            "pids_maks": 3
+          }
+        },
+        "lat_n": 20,
+        "lat_mean": 0.01359455,
+        "lat_median": 0.013268,
+        "lat_max": 0.018148
+      }
+    ],
+    "avg_durasi": 60.2670571009318,
+    "avg_db_delta": 3039.6666666666665,
+    "avg_terima_delta": 2997.6666666666665,
+    "avg_simpan_delta": 3022,
+    "avg_gagal_delta": 0,
+    "avg_throughput_msg_s": 49.74077449050837,
+    "avg_loss_pct": 0.0,
+    "avg_disk_mib": 45.075520833333336,
+    "avg_disk_mib_jam": 2692.4886468080813,
+    "avg_lat_mean": 0.013284933333333334,
+    "avg_lat_median": 0.013117166666666668,
+    "avg_lat_max": 0.016267333333333335,
+    "avg_sensor_terkirim": 3247.6666666666665,
+    "avg_sensor_gagal": 0,
+    "avg_cpu_sensor-load": 2.14,
+    "max_mem_sensor-load": 38.66,
+    "avg_cpu_tani-api": 5.05,
+    "max_mem_tani-api": 38.02,
+    "avg_cpu_tani-broker": 0.7366666666666667,
+    "max_mem_tani-broker": 9.43,
+    "avg_cpu_tani-dashboard": 0.8099999999999999,
+    "max_mem_tani-dashboard": 14.04,
+    "avg_cpu_tani-logger": 1.0833333333333333,
+    "max_mem_tani-logger": 20.26
+  }
+}

@@ -1,0 +1,66 @@
+=== UJI KINERJA baseline ulangan 3 ===
+uas-gateway
+2026-12-18T06:39:29+07:00
+node=50 interval=1s durasi_ukur=60s disk=vda
+ Container tani-api Running 
+ Container tani-dashboard Running 
+ Container tani-logger Running 
+ Container tani-broker Running 
+ Container tani-broker Waiting 
+ Container tani-api Waiting 
+ Container tani-api Healthy 
+ Container tani-broker Healthy 
+
+$ sudo docker compose ps --format table {{.Name}}\t{{.Status}}\t{{.Ports}}
+NAME             STATUS                    PORTS
+tani-api         Up 13 minutes (healthy)   5000/tcp
+tani-broker      Up 18 minutes (healthy)   1883/tcp
+tani-dashboard   Up 18 minutes (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+tani-logger      Up 15 minutes             
+
+$ sudo docker compose exec -T api python /app/siapkan_node.py 50
+node siap: total=50, ditambahkan=50, target=50
+
+=== RINGKASAN baseline ulangan 3 ===
+db_awal=39419 db_akhir=42420
+logger_awal=18364 18351 12
+logger_akhir=21354 21342 12
+disk_sectors_awal=4660289 disk_sectors_akhir=5189041
+t0=1797550779.084068787 t1=1797550839.729180625
+
+=== LOG SENSOR BEBAN ===
+50 node sensor mulai, broker broker:1883, interval 1.0s
+selesai: terkirim=3251 gagal=0
+
+=== SAMPEL DOCKER STATS ===
+sensor-load: sampel=11 cpu_rata=1.45% mem_maks=29.05MiB pids_maks=101
+tani-api: sampel=11 cpu_rata=9.27% mem_maks=37.70MiB pids_maks=3
+tani-broker: sampel=11 cpu_rata=1.38% mem_maks=7.41MiB pids_maks=1
+tani-dashboard: sampel=11 cpu_rata=0.00% mem_maks=4.99MiB pids_maks=3
+tani-logger: sampel=11 cpu_rata=5.21% mem_maks=24.22MiB pids_maks=2
+
+=== LATENSI HTTP (10x masing-masing) ===
+/api/status 200 0.011779
+/api/status 200 0.011979
+/api/status 200 0.012044
+/api/status 200 0.012166
+/api/status 200 0.012207
+/api/status 200 0.012223
+/api/status 200 0.012265
+/api/status 200 0.012229
+/api/status 200 0.012205
+/api/status 200 0.011930
+/api/data 200 0.012897
+/api/data 200 0.013194
+/api/data 200 0.012669
+/api/data 200 0.013026
+/api/data 200 0.012969
+/api/data 200 0.012778
+/api/data 200 0.013132
+/api/data 200 0.012796
+/api/data 200 0.013201
+/api/data 200 0.012737
+rata_rata=0.0125s maks=0.0132s n=20
+
+=== SELESAI ===
+2026-12-18T06:40:43+07:00

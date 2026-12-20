@@ -1,0 +1,7 @@
+
+$ batas cgroup v2 tiap container (memory.max, cpu.max)
+tani-sensor      memory.max=67108864   cpu.max=25000 100000
+tani-logger      memory.max=67108864   cpu.max=25000 100000
+tani-api         memory.max=134217728  cpu.max=50000 100000
+tani-dashboard   memory.max=67108864   cpu.max=25000 100000
+tani-broker      memory.max=67108864   cpu.max=25000 100000

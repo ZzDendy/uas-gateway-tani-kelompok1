@@ -1,0 +1,1358 @@
+{
+  "naskah": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/dubbing-tbp2.json",
+  "keluaran": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen",
+  "video_dasar": {
+    "path": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/TBP-2_Video_Dasar_Kelompok1.mp4",
+    "durasi": 635.6
+  },
+  "sumber_suara": {
+    "bagian_tts": 0,
+    "bagian_rekaman": 78,
+    "segmen_tts": [],
+    "segmen_rekaman": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8",
+      "s9"
+    ],
+    "segmen_campuran": [],
+    "intro_tts": 0,
+    "intro_rekaman": 4
+  },
+  "scene": {
+    "ambang": 0.05,
+    "ambang_kuat": 0.35,
+    "jumlah_potongan": 14,
+    "jumlah_kuat": 6,
+    "potongan": [
+      {
+        "waktu": 46.5,
+        "skor": 0.1583,
+        "kuat": false
+      },
+      {
+        "waktu": 91.0,
+        "skor": 0.1336,
+        "kuat": false
+      },
+      {
+        "waktu": 113.0,
+        "skor": 1.0,
+        "kuat": true
+      },
+      {
+        "waktu": 142.433,
+        "skor": 1.0,
+        "kuat": true
+      },
+      {
+        "waktu": 188.933,
+        "skor": 0.1636,
+        "kuat": false
+      },
+      {
+        "waktu": 216.933,
+        "skor": 0.1604,
+        "kuat": false
+      },
+      {
+        "waktu": 244.933,
+        "skor": 0.1207,
+        "kuat": false
+      },
+      {
+        "waktu": 273.433,
+        "skor": 0.1017,
+        "kuat": false
+      },
+      {
+        "waktu": 318.133,
+        "skor": 0.1146,
+        "kuat": false
+      },
+      {
+        "waktu": 362.933,
+        "skor": 0.1046,
+        "kuat": false
+      },
+      {
+        "waktu": 437.067,
+        "skor": 0.7075,
+        "kuat": true
+      },
+      {
+        "waktu": 511.2,
+        "skor": 1.0,
+        "kuat": true
+      },
+      {
+        "waktu": 544.933,
+        "skor": 1.0,
+        "kuat": true
+      },
+      {
+        "waktu": 593.933,
+        "skor": 1.0,
+        "kuat": true
+      }
+    ],
+    "batas_naskah": [
+      {
+        "naskah": 46.5,
+        "terdeteksi": 46.5,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 91.0,
+        "terdeteksi": 91.0,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 113.0,
+        "terdeteksi": 113.0,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 142.433,
+        "terdeteksi": 142.433,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 188.933,
+        "terdeteksi": 188.933,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 273.433,
+        "terdeteksi": 273.433,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 362.933,
+        "terdeteksi": 362.933,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 511.2,
+        "terdeteksi": 511.2,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 544.933,
+        "terdeteksi": 544.933,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 593.933,
+        "terdeteksi": 593.933,
+        "selisih": 0.0,
+        "status": "cocok"
+      }
+    ],
+    "batas_segmen": [
+      {
+        "naskah": 0.0,
+        "terdeteksi": 0.0,
+        "selisih": 0.0,
+        "status": "awal-video"
+      },
+      {
+        "naskah": 46.5,
+        "terdeteksi": 46.5,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 91.0,
+        "terdeteksi": 91.0,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 142.433,
+        "terdeteksi": 142.433,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 188.933,
+        "terdeteksi": 188.933,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 273.433,
+        "terdeteksi": 273.433,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 362.933,
+        "terdeteksi": 362.933,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 544.933,
+        "terdeteksi": 544.933,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 593.933,
+        "terdeteksi": 593.933,
+        "selisih": 0.0,
+        "status": "cocok"
+      },
+      {
+        "naskah": 635.6,
+        "terdeteksi": 635.6,
+        "selisih": 0.0,
+        "status": "akhir-video"
+      }
+    ]
+  },
+  "waktu": {
+    "s1": {
+      "mulai": 0.0,
+      "selesai": 46.5
+    },
+    "s2": {
+      "mulai": 46.5,
+      "selesai": 91.0
+    },
+    "s3": {
+      "mulai": 91.0,
+      "selesai": 142.433
+    },
+    "s4": {
+      "mulai": 142.433,
+      "selesai": 188.933
+    },
+    "s5": {
+      "mulai": 188.933,
+      "selesai": 273.433
+    },
+    "s6": {
+      "mulai": 273.433,
+      "selesai": 362.933
+    },
+    "s7": {
+      "mulai": 362.933,
+      "selesai": 544.933
+    },
+    "s8": {
+      "mulai": 544.933,
+      "selesai": 593.933
+    },
+    "s9": {
+      "mulai": 593.933,
+      "selesai": 635.6
+    }
+  },
+  "segmen": [
+    {
+      "id": "s1",
+      "pembicara": "Semua",
+      "mulai_naskah": 0.0,
+      "selesai_naskah": 46.5,
+      "mulai": 0.0,
+      "selesai": 46.5,
+      "jendela": 46.5,
+      "batas_muat": 45.9,
+      "target": 41.28,
+      "sumber": "rekaman",
+      "ada_rekaman": true,
+      "bagian": [
+        {
+          "indeks": 0,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s1_01.wav",
+          "durasi": 9.695,
+          "mulai": 0.15,
+          "jeda": 0.4
+        },
+        {
+          "indeks": 1,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s1_02.wav",
+          "durasi": 5.72,
+          "mulai": 10.245,
+          "jeda": 0.4
+        },
+        {
+          "indeks": 2,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s1_03.wav",
+          "durasi": 6.495,
+          "mulai": 16.365,
+          "jeda": 0.4
+        },
+        {
+          "indeks": 3,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s1_04.wav",
+          "durasi": 16.08,
+          "mulai": 23.26,
+          "jeda": 0.4
+        },
+        {
+          "indeks": 4,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s1_05.wav",
+          "durasi": 3.31,
+          "mulai": 39.74,
+          "jeda": 0.3
+        }
+      ],
+      "durasi_mentah": 43.4,
+      "durasi_audio": 43.4,
+      "atempo": 1.0,
+      "muat": true,
+      "sisa": 2.5,
+      "akhir_audio": 43.4,
+      "selesai_sebelum_batas": true,
+      "pesan_gagal": null
+    },
+    {
+      "id": "s2",
+      "pembicara": "Dendy",
+      "mulai_naskah": 46.5,
+      "selesai_naskah": 91.0,
+      "mulai": 46.5,
+      "selesai": 91.0,
+      "jendela": 44.5,
+      "batas_muat": 43.9,
+      "target": 39.09,
+      "sumber": "rekaman",
+      "ada_rekaman": true,
+      "bagian": [
+        {
+          "indeks": 0,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s2_01.wav",
+          "durasi": 8.839,
+          "mulai": 0.15,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 1,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s2_02.wav",
+          "durasi": 12.437,
+          "mulai": 9.289,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 2,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s2_05.wav",
+          "durasi": 16.718,
+          "mulai": 22.026,
+          "jeda": 0.3
+        }
+      ],
+      "durasi_mentah": 39.094,
+      "durasi_audio": 39.094,
+      "atempo": 1.0,
+      "muat": true,
+      "sisa": 4.806,
+      "akhir_audio": 85.594,
+      "selesai_sebelum_batas": true,
+      "pesan_gagal": null
+    },
+    {
+      "id": "s3",
+      "pembicara": "Dendy",
+      "mulai_naskah": 91.0,
+      "selesai_naskah": 142.433,
+      "mulai": 91.0,
+      "selesai": 142.433,
+      "jendela": 51.433,
+      "batas_muat": 50.833,
+      "target": 45.22,
+      "sumber": "rekaman",
+      "ada_rekaman": true,
+      "bagian": [
+        {
+          "indeks": 0,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s3_01.wav",
+          "durasi": 5.87,
+          "mulai": 0.15,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 1,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s3_02.wav",
+          "durasi": 8.942,
+          "mulai": 6.32,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 2,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s3_03.wav",
+          "durasi": 5.9,
+          "mulai": 15.562,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 3,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s3_04.wav",
+          "durasi": 8.438,
+          "mulai": 21.762,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 4,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s3_05.wav",
+          "durasi": 6.692,
+          "mulai": 30.5,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 5,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s3_06.wav",
+          "durasi": 7.382,
+          "mulai": 37.492,
+          "jeda": 0.3
+        }
+      ],
+      "durasi_mentah": 45.224,
+      "durasi_audio": 45.224,
+      "atempo": 1.0,
+      "muat": true,
+      "sisa": 5.609,
+      "akhir_audio": 136.224,
+      "selesai_sebelum_batas": true,
+      "pesan_gagal": null
+    },
+    {
+      "id": "s4",
+      "pembicara": "Dendy",
+      "mulai_naskah": 142.433,
+      "selesai_naskah": 188.933,
+      "mulai": 142.433,
+      "selesai": 188.933,
+      "jendela": 46.5,
+      "batas_muat": 45.9,
+      "target": 41.26,
+      "sumber": "rekaman",
+      "ada_rekaman": true,
+      "bagian": [
+        {
+          "indeks": 0,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s4_01.wav",
+          "durasi": 9.985,
+          "mulai": 0.15,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 1,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s4_02.wav",
+          "durasi": 10.16,
+          "mulai": 10.435,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 2,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s4_03.wav",
+          "durasi": 11.426,
+          "mulai": 20.895,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 3,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s4_05.wav",
+          "durasi": 8.293,
+          "mulai": 32.621,
+          "jeda": 0.3
+        }
+      ],
+      "durasi_mentah": 41.264,
+      "durasi_audio": 41.264,
+      "atempo": 1.0,
+      "muat": true,
+      "sisa": 4.636,
+      "akhir_audio": 183.697,
+      "selesai_sebelum_batas": true,
+      "pesan_gagal": null
+    },
+    {
+      "id": "s5",
+      "pembicara": "Sangga",
+      "mulai_naskah": 188.933,
+      "selesai_naskah": 273.433,
+      "mulai": 188.933,
+      "selesai": 273.433,
+      "jendela": 84.5,
+      "batas_muat": 83.9,
+      "target": 74.32,
+      "sumber": "rekaman",
+      "ada_rekaman": true,
+      "bagian": [
+        {
+          "indeks": 0,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s5_01.wav",
+          "durasi": 4.28,
+          "mulai": 0.15,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 1,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s5_02.wav",
+          "durasi": 7.8,
+          "mulai": 4.73,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 2,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s5_03.wav",
+          "durasi": 7.4,
+          "mulai": 12.83,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 3,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s5_04.wav",
+          "durasi": 4.76,
+          "mulai": 20.53,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 4,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s5_05.wav",
+          "durasi": 5.08,
+          "mulai": 25.59,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 5,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s5_06.wav",
+          "durasi": 7.56,
+          "mulai": 30.97,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 6,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s5_07.wav",
+          "durasi": 6.28,
+          "mulai": 38.83,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 7,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s5_08.wav",
+          "durasi": 4.36,
+          "mulai": 45.41,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 8,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s5_09.wav",
+          "durasi": 7.0,
+          "mulai": 50.07,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 9,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s5_10.wav",
+          "durasi": 4.52,
+          "mulai": 57.37,
+          "jeda": 0.2
+        },
+        {
+          "indeks": 10,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s5_11.wav",
+          "durasi": 3.72,
+          "mulai": 62.09,
+          "jeda": 0.2
+        },
+        {
+          "indeks": 11,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s5_12.wav",
+          "durasi": 7.96,
+          "mulai": 66.01,
+          "jeda": 0.2
+        }
+      ],
+      "durasi_mentah": 74.32,
+      "durasi_audio": 74.32,
+      "atempo": 1.0,
+      "muat": true,
+      "sisa": 9.58,
+      "akhir_audio": 263.253,
+      "selesai_sebelum_batas": true,
+      "pesan_gagal": null
+    },
+    {
+      "id": "s6",
+      "pembicara": "Sangga, Azkal",
+      "mulai_naskah": 273.433,
+      "selesai_naskah": 362.933,
+      "mulai": 273.433,
+      "selesai": 362.933,
+      "jendela": 89.5,
+      "batas_muat": 88.9,
+      "target": 79.64,
+      "sumber": "rekaman",
+      "ada_rekaman": true,
+      "bagian": [
+        {
+          "indeks": 0,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s6_01.wav",
+          "durasi": 5.64,
+          "mulai": 0.15,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 1,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s6_02.wav",
+          "durasi": 6.12,
+          "mulai": 6.09,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 2,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s6_03.wav",
+          "durasi": 3.24,
+          "mulai": 12.51,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 3,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s6_04.wav",
+          "durasi": 6.04,
+          "mulai": 16.05,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 4,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s6_05.wav",
+          "durasi": 3.8,
+          "mulai": 22.39,
+          "jeda": 0.5
+        },
+        {
+          "indeks": 5,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s6_06.wav",
+          "durasi": 4.16,
+          "mulai": 26.69,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 6,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s6_07.wav",
+          "durasi": 8.925,
+          "mulai": 31.15,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 7,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s6_08.wav",
+          "durasi": 9.319,
+          "mulai": 40.375,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 8,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s6_09.wav",
+          "durasi": 5.69,
+          "mulai": 49.994,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 9,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s6_10.wav",
+          "durasi": 7.71,
+          "mulai": 55.984,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 10,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s6_11.wav",
+          "durasi": 9.853,
+          "mulai": 63.994,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 11,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s6_12.wav",
+          "durasi": 5.145,
+          "mulai": 74.147,
+          "jeda": 0.3
+        }
+      ],
+      "durasi_mentah": 79.642,
+      "durasi_audio": 79.642,
+      "atempo": 1.0,
+      "muat": true,
+      "sisa": 9.258,
+      "akhir_audio": 353.075,
+      "selesai_sebelum_batas": true,
+      "pesan_gagal": null
+    },
+    {
+      "id": "s7",
+      "pembicara": "Azkal",
+      "mulai_naskah": 362.933,
+      "selesai_naskah": 544.933,
+      "mulai": 362.933,
+      "selesai": 544.933,
+      "jendela": 182.0,
+      "batas_muat": 181.4,
+      "target": 161.79,
+      "sumber": "rekaman",
+      "ada_rekaman": true,
+      "bagian": [
+        {
+          "indeks": 0,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_01.wav",
+          "durasi": 7.305,
+          "mulai": 0.15,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 1,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_02.wav",
+          "durasi": 8.557,
+          "mulai": 7.755,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 2,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_03.wav",
+          "durasi": 19.528,
+          "mulai": 16.612,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 3,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_04.wav",
+          "durasi": 16.018,
+          "mulai": 36.44,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 4,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_05.wav",
+          "durasi": 9.943,
+          "mulai": 52.758,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 5,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_06.wav",
+          "durasi": 2.509,
+          "mulai": 63.001,
+          "jeda": 0.5
+        },
+        {
+          "indeks": 6,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_07.wav",
+          "durasi": 9.61,
+          "mulai": 66.01,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 7,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_08.wav",
+          "durasi": 7.21,
+          "mulai": 75.92,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 8,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_09.wav",
+          "durasi": 11.915,
+          "mulai": 83.43,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 9,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_10.wav",
+          "durasi": 8.985,
+          "mulai": 95.645,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 10,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_11.wav",
+          "durasi": 10.18,
+          "mulai": 104.93,
+          "jeda": 0.5
+        },
+        {
+          "indeks": 11,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_12.wav",
+          "durasi": 1.62,
+          "mulai": 115.61,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 12,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_13.wav",
+          "durasi": 3.967,
+          "mulai": 117.53,
+          "jeda": 0.4
+        },
+        {
+          "indeks": 13,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_14.wav",
+          "durasi": 3.275,
+          "mulai": 121.897,
+          "jeda": 0.6
+        },
+        {
+          "indeks": 14,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_15.wav",
+          "durasi": 8.883,
+          "mulai": 125.772,
+          "jeda": 1.0
+        },
+        {
+          "indeks": 15,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_16.wav",
+          "durasi": 5.34,
+          "mulai": 135.655,
+          "jeda": 0.5
+        },
+        {
+          "indeks": 16,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_17.wav",
+          "durasi": 4.653,
+          "mulai": 141.495,
+          "jeda": 0.8
+        },
+        {
+          "indeks": 17,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s7_18.wav",
+          "durasi": 14.49,
+          "mulai": 146.948,
+          "jeda": 0.5
+        }
+      ],
+      "durasi_mentah": 161.788,
+      "durasi_audio": 161.788,
+      "atempo": 1.0,
+      "muat": true,
+      "sisa": 19.612,
+      "akhir_audio": 524.721,
+      "selesai_sebelum_batas": true,
+      "pesan_gagal": null
+    },
+    {
+      "id": "s8",
+      "pembicara": "Dendy",
+      "mulai_naskah": 544.933,
+      "selesai_naskah": 593.933,
+      "mulai": 544.933,
+      "selesai": 593.933,
+      "jendela": 49.0,
+      "batas_muat": 48.4,
+      "target": 43.12,
+      "sumber": "rekaman",
+      "ada_rekaman": true,
+      "bagian": [
+        {
+          "indeks": 0,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s8_04.wav",
+          "durasi": 6.098,
+          "mulai": 0.15,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 1,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s8_05.wav",
+          "durasi": 1.852,
+          "mulai": 6.548,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 2,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s8_06.wav",
+          "durasi": 2.912,
+          "mulai": 8.7,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 3,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s8_07.wav",
+          "durasi": 3.073,
+          "mulai": 11.912,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 4,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s8_08.wav",
+          "durasi": 2.855,
+          "mulai": 15.285,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 5,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s8_11.wav",
+          "durasi": 9.418,
+          "mulai": 18.44,
+          "jeda": 0.3
+        },
+        {
+          "indeks": 6,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s8_09.wav",
+          "durasi": 14.607,
+          "mulai": 28.158,
+          "jeda": 0.3
+        }
+      ],
+      "durasi_mentah": 43.115,
+      "durasi_audio": 43.115,
+      "atempo": 1.0,
+      "muat": true,
+      "sisa": 5.285,
+      "akhir_audio": 588.048,
+      "selesai_sebelum_batas": true,
+      "pesan_gagal": null
+    },
+    {
+      "id": "s9",
+      "pembicara": "Semua",
+      "mulai_naskah": 593.933,
+      "selesai_naskah": 635.6,
+      "mulai": 593.933,
+      "selesai": 635.6,
+      "jendela": 41.667,
+      "batas_muat": 41.067,
+      "target": 36.76,
+      "sumber": "rekaman",
+      "ada_rekaman": true,
+      "bagian": [
+        {
+          "indeks": 0,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s9_01.wav",
+          "durasi": 6.02,
+          "mulai": 0.15,
+          "jeda": 0.2
+        },
+        {
+          "indeks": 1,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s9_02.wav",
+          "durasi": 10.465,
+          "mulai": 6.37,
+          "jeda": 0.2
+        },
+        {
+          "indeks": 2,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s9_03.wav",
+          "durasi": 8.43,
+          "mulai": 17.035,
+          "jeda": 0.2
+        },
+        {
+          "indeks": 3,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s9_04.wav",
+          "durasi": 4.215,
+          "mulai": 25.665,
+          "jeda": 0.2
+        },
+        {
+          "indeks": 4,
+          "pembicara": "Sangga",
+          "suara": "R2",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/s9_05.wav",
+          "durasi": 3.24,
+          "mulai": 30.08,
+          "jeda": 0.2
+        },
+        {
+          "indeks": 5,
+          "pembicara": "Azkal",
+          "suara": "R3",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/s9_06.wav",
+          "durasi": 2.015,
+          "mulai": 33.52,
+          "jeda": 0.2
+        },
+        {
+          "indeks": 6,
+          "pembicara": "Dendy",
+          "suara": "R1",
+          "sumber": "rekaman",
+          "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/s9_07.wav",
+          "durasi": 3.835,
+          "mulai": 35.735,
+          "jeda": 0.2
+        }
+      ],
+      "durasi_mentah": 39.92,
+      "durasi_audio": 39.92,
+      "atempo": 1.0,
+      "muat": true,
+      "sisa": 1.147,
+      "akhir_audio": 633.853,
+      "selesai_sebelum_batas": true,
+      "pesan_gagal": null
+    }
+  ],
+  "intro": {
+    "bagian": [
+      {
+        "indeks": 0,
+        "suara": "R1",
+        "sumber": "rekaman",
+        "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/intro_01.wav",
+        "durasi": 8.265,
+        "mulai_audio": 0.15,
+        "jeda": 0.2
+      },
+      {
+        "indeks": 1,
+        "suara": "R2",
+        "sumber": "rekaman",
+        "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/sangga/intro_02.wav",
+        "durasi": 2.6,
+        "mulai_audio": 8.615,
+        "jeda": 0.2
+      },
+      {
+        "indeks": 2,
+        "suara": "R3",
+        "sumber": "rekaman",
+        "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/azkal/intro_03.wav",
+        "durasi": 1.72,
+        "mulai_audio": 11.415,
+        "jeda": 0.2
+      },
+      {
+        "indeks": 3,
+        "suara": "R1",
+        "sumber": "rekaman",
+        "audio": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/suara/dendy/intro_04.wav",
+        "durasi": 7.82,
+        "mulai_audio": 13.335,
+        "jeda": 0.2
+      }
+    ],
+    "durasi_audio": 21.505,
+    "durasi_video": 22.7,
+    "n_frame": 681,
+    "target": 23.0,
+    "maks": 29.5,
+    "muat": true,
+    "dalam_target": true,
+    "t_kartu": [
+      0.75,
+      9.215,
+      12.014999999999999
+    ],
+    "t_footer": 13.935,
+    "kartu": [
+      {
+        "kode": "R1",
+        "nama": "Dendy Zainal Mutaqien",
+        "bagian": 0,
+        "mulai": 0.75
+      },
+      {
+        "kode": "R2",
+        "nama": "R. Sangga Buana",
+        "bagian": 1,
+        "mulai": 9.215
+      },
+      {
+        "kode": "R3",
+        "nama": "M. Azkal Azkiya",
+        "bagian": 2,
+        "mulai": 12.015
+      }
+    ],
+    "footer_mulai": 13.935
+  },
+  "narasi": {
+    "path": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/TBP-2_Narasi_Kelompok1.wav",
+    "durasi": 635.6,
+    "sr": 48000,
+    "kanal": 2,
+    "loudnorm": "loudnorm=I=-16:TP=-1.5:LRA=11"
+  },
+  "dasar_bernada": {
+    "path": "/tmp/dubbing-tbp2/dasar-bernada.mp4",
+    "probe": {
+      "durasi": 635.6,
+      "video": {
+        "codec": "h264",
+        "lebar": 1920,
+        "tinggi": 1080,
+        "fps": "30/1",
+        "pix_fmt": "yuv420p",
+        "durasi": 635.6
+      },
+      "audio": {
+        "codec": "aac",
+        "sr": 48000,
+        "kanal": 2,
+        "kbps": 109,
+        "durasi": 635.6
+      }
+    },
+    "video_copy": true,
+    "audio": "aac 128k"
+  },
+  "final": {
+    "path": "/home/dendy/Documents/Tugas/SO/proyek-uas/dokumen/TBP-2_Video_Final_Kelompok1.mp4",
+    "durasi": 658.333,
+    "diharapkan": 658.3,
+    "selisih": 0.033,
+    "maks": 720.0,
+    "audio": "copy",
+    "probe": {
+      "durasi": 658.333,
+      "video": {
+        "codec": "h264",
+        "lebar": 1920,
+        "tinggi": 1080,
+        "fps": "30/1",
+        "pix_fmt": "yuv420p",
+        "durasi": 658.333
+      },
+      "audio": {
+        "codec": "aac",
+        "sr": 48000,
+        "kanal": 2,
+        "kbps": 109,
+        "durasi": 658.321
+      }
+    }
+  },
+  "verifikasi": {
+    "intro_durasi_dt_rencana": 22.7,
+    "intro_durasi_dt_ffprobe": 22.7,
+    "final_durasi_dt": 658.333,
+    "final_durasi_diharapkan": 658.3,
+    "final_durasi_selisih": 0.033,
+    "final_di_bawah_720": true,
+    "semua_segmen_muat": true,
+    "semua_audio_selesai_sebelum_batas": true,
+    "audio_final_tidak_terpotong": true
+  },
+  "peringatan": []
+}

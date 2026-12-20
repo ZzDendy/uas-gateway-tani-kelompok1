@@ -1,0 +1,4 @@
+# Template sandi MQTT user `logger` (plaintext, dibaca tani-logger dan skrip uji).
+# Salin ke conf/mqtt/logger.pass lalu ganti isinya dengan sandi kuat.
+# Berkas .pass tidak di-commit.
+ganti-dengan-sandi-logger

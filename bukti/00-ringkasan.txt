@@ -1,0 +1,8 @@
+RINGKASAN BUKTI TBP-1
+host : uas-gateway
+waktu: 2026-12-18T05:31:11+07:00
+container jalan: 5
+container: tani-api tani-broker tani-dashboard tani-logger tani-sensor 
+baris pembacaan: 5808
+selisih 30 detik: 180
+berkas bukti: 10

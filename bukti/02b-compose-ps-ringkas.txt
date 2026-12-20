@@ -1,0 +1,8 @@
+
+$ docker compose ps --format "table {{.Name}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+NAME             IMAGE                      STATUS                    PORTS
+tani-api         gateway-tani-api:1         Up 8 minutes (healthy)    5000/tcp
+tani-broker      eclipse-mosquitto:2        Up 10 minutes (healthy)   1883/tcp
+tani-dashboard   gateway-tani-dashboard:1   Up 10 minutes (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+tani-logger      gateway-tani-logger:1      Up 5 minutes              
+tani-sensor      gateway-tani-sensor:1      Up 5 minutes              

@@ -1,0 +1,5 @@
+# Template berkas password Mosquitto (hash). Berkas asli conf/mqtt/passwd tidak
+# di-commit. Buat ulang dari akar proyek-uas setelah mengisi conf/mqtt/sensor.pass
+# dan conf/mqtt/logger.pass (butuh mosquitto_passwd dari paket mosquitto-clients):
+#   mosquitto_passwd -c -b conf/mqtt/passwd sensor "$(cat conf/mqtt/sensor.pass)"
+#   mosquitto_passwd -b conf/mqtt/passwd logger "$(cat conf/mqtt/logger.pass)"
